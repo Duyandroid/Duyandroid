@@ -1400,7 +1400,7 @@ local A = (function()
 	function API.CreateMain(_)
 		local Window = Library:CreateWindow({
 			Title = "Duy Hub",
-			SubTitle = "Blox Fruit by wzarii",
+			SubTitle = "Blox Fruit",
 			Size = UDim2.fromOffset(500, 400),
 			TabWidth = 180,
 			MinimizeKey = Enum.KeyCode.LeftControl,
@@ -1478,7 +1478,7 @@ getgenv().TopiTranslator = (function()
 	local HttpService = game:GetService("HttpService")
 	local CoreGui = game:GetService("CoreGui")
 	local BASE = "https://raw.githubusercontent.com/46ggihut-beep/topi-lang/main/lang/"
-	local CACHE_DIR = "Duyhub/lang"
+	local CACHE_DIR = "TopiHub/lang"
 	local T = { Enabled = false }
 	local exact, patterns = {}, {}
 	local weak = { __mode = "k" }
