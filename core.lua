@@ -16,14 +16,14 @@ do
 	g.__BF_Track = rt.track
 	local STALE = {
 		"BananaCatMainLoop", "__DSAuraRunning", "__SeaEventDSAuraRunning", "__KillAuraRaidRunning",
-		"LoadScript", "LoadScriptJob", "LoadScriptAt", "__BF_LOADED", "__BF_RESULT", "DuyHub", "QuestTrainer",
+		"LoadScript", "LoadScriptJob", "LoadScriptAt", "__BF_LOADED", "__BF_RESULT", "Duyhub", "QuestTrainer",
 		"QuestHunterDragon", "QuestDraco", "KilledTerroshark", "DesIdk", "DesIdk2", "DaBringMob", "KillMobRaid",
 		"GoCollectChest", "PathSeaBeast", "PathTerrorshark", "PathSpinBoat", "AimPos", "noclip",
 		"BuddhaRemoteHold", "Sky3Climbing", "FarmingTabActive", "DodgeSkillMobActive", "DodgeAnchor", "DodgeCakePrinceMob", "DodgeTero", "DodgeTeroDown",
 		"RepairShipHoldUntil", "ReadyToDodge", "Doding", "__BF_TELEPORTING",
 	}
 	local function destroyGuis()
-		local names = { DuyHubStatusUI = true, BananaCatStatusUI = true, DuyDiscordCard = true, SB_UI = true, ScreenGuiFly = true, SCGUI = true }
+		local names = { TopiHubStatusUI = true, BananaCatStatusUI = true, TopiDiscordCard = true, SB_UI = true, ScreenGuiFly = true, SCGUI = true }
 		local parents = {}
 		pcall(function() parents[#parents + 1] = game:GetService("CoreGui") end)
 		pcall(function() parents[#parents + 1] = game:GetService("Players").LocalPlayer:FindFirstChildOfClass("PlayerGui") end)
@@ -238,7 +238,7 @@ task.spawn(function()
 	local ok, name = pcall(function()
 		return identifyexecutor and identifyexecutor() or "unknown"
 	end)
-	print("[DuyHubFix] executor:", ok and name or "unknown", "| thieu ham:", #miss > 0 and table.concat(miss, ", ") or "khong")
+	print("[DuyhubFix] executor:", ok and name or "unknown", "| thieu ham:", #miss > 0 and table.concat(miss, ", ") or "khong")
 end)
 local function uiStub()
 	return setmetatable({}, {
@@ -265,7 +265,7 @@ local function guardUI(obj, label)
 					res = table.pack(pcall(v, ...))
 				end
 				if not res[1] then
-					warn(("[DuyHubFix] %s.%s failed: %s"):format(label, tostring(k), tostring(res[2])))
+					warn(("[DuyhubFix] %s.%s failed: %s"):format(label, tostring(k), tostring(res[2])))
 					return uiStub()
 				end
 				return guardUI(res[2], label .. "." .. tostring(k)), unpack(res, 3, res.n)
@@ -430,7 +430,7 @@ function EnsureEliteQuest(name)
 end
 Settings = {}
 HttpService = game:GetService("HttpService")
-FolderName = "DuyHub"
+FolderName = "Duyhub"
 SaveFileNameGame = "-BloxFruitBNNC.json"
 SaveFileName = game.Players.LocalPlayer.Name .. SaveFileNameGame
 function SaveSettings(b, t, A)
@@ -670,16 +670,16 @@ getgenv().ExploitReq = (syn and syn.request)
 getgenv().request = getgenv().request or getgenv().ExploitReq
 task.spawn(function()
 	pcall(function()
-		local DISCORD_LINK = ""
+		local DISCORD_LINK = "https://discord.gg/XTBcrRA5ae"
 		local AUTO_REMOVE_AFTER = 15
 		local TweenService = game:GetService("TweenService")
 		local parent = (gethui and gethui()) or game:GetService("CoreGui")
-		local old = parent:FindFirstChild("DuyDiscordCard")
+		local old = parent:FindFirstChild("TopiDiscordCard")
 		if old then
 			old:Destroy()
 		end
 		local gui = Instance.new("ScreenGui")
-		gui.Name = "DuyDiscordCard"
+		gui.Name = "TopiDiscordCard"
 		gui.ResetOnSpawn = false
 		gui.IgnoreGuiInset = true
 		gui.DisplayOrder = 999
@@ -735,7 +735,7 @@ task.spawn(function()
 		msg.TextYAlignment = Enum.TextYAlignment.Top
 		msg.TextColor3 = Color3.fromRGB(200, 204, 214)
 		msg.Text = "Script lỗi hoặc cần cập nhật? Vào server Discord.\n"
-			.. "Đây là Server của DuyHub."
+			.. "Đây là Server của Duyhub."
 		msg.Parent = card
 		local btn = Instance.new("TextButton")
 		btn.LayoutOrder = 3
@@ -801,8 +801,8 @@ getgenv().__BF_Track(game:GetService("Players").LocalPlayer.Idled:Connect(functi
 	vu:Button2Up(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
 end))
 function BF_LoadUILibrary()
-	local URL = "https://raw.githubusercontent.com/46ggihut-beep/DuyUI/refs/heads/main/DuyUI_Lib.lua"
-	local CACHE = "DuyHub/Duyui_lib_cache.lua"
+	local URL = "https://raw.githubusercontent.com/46ggihut-beep/TopiUI/refs/heads/main/TopiUI_Lib.lua"
+	local CACHE = "Duyhub/topiui_lib_cache.lua"
 	local lastErr = "unknown"
 	local function build(src)
 		if type(src) ~= "string" or #src < 200 then
@@ -834,8 +834,8 @@ function BF_LoadUILibrary()
 			local lib = build(body)
 			if lib then
 				pcall(function()
-					if not isfolder("DuyHub") then
-						makefolder("DuyHub")
+					if not isfolder("Duyhub") then
+						makefolder("Duyhub")
 					end
 					writefile(CACHE, body)
 				end)
@@ -844,26 +844,26 @@ function BF_LoadUILibrary()
 		else
 			lastErr = tostring(body)
 		end
-		warn(("[DuyFix] tai UI that bai (lan %d/6): %s"):format(attempt, lastErr))
+		warn(("[TopiFix] tai UI that bai (lan %d/6): %s"):format(attempt, lastErr))
 		task.wait(math.min(attempt, 3))
 	end
 	local okc, cached = pcall(readfile, CACHE)
 	if okc then
 		local lib = build(cached)
 		if lib then
-			warn("[DuyFix] dung UI library tu cache")
+			warn("[TopiFix] dung UI library tu cache")
 			return lib
 		end
 	end
 	getgenv().LoadScript = nil
 	pcall(function()
 		game:GetService("StarterGui"):SetCore("SendNotification", {
-			Title = "Duy Hub",
+			Title = "Topi Hub",
 			Text = "Khong tai duoc UI (" .. tostring(lastErr):sub(1, 60) .. "). Hay execute lai.",
 			Duration = 10,
 		})
 	end)
-	error("[DuyFix] Khong tai duoc UI library: " .. tostring(lastErr), 0)
+	error("[TopiFix] Khong tai duoc UI library: " .. tostring(lastErr), 0)
 end
 local A = (function()
 	local Library = BF_LoadUILibrary()
@@ -893,7 +893,7 @@ local A = (function()
 		task.defer(function()
 			local ok, err = pcall(cb, table.unpack(args, 1, args.n))
 			if not ok then
-				warn("[DuyUI] initial callback error:", err)
+				warn("[TopiUI] initial callback error:", err)
 			end
 		end)
 	end
@@ -1330,7 +1330,7 @@ local A = (function()
 				end
 			end
 			function obj.GetNewList()
-				warn("[DuyUI] slider dropdown khong ho tro GetNewList")
+				warn("[TopiUI] slider dropdown khong ho tro GetNewList")
 			end
 			opt.FunctionCreate = obj
 			return obj
@@ -1399,7 +1399,7 @@ local A = (function()
 	end
 	function API.CreateMain(_)
 		local Window = Library:CreateWindow({
-			Title = "Duy Hub",
+			Title = "Topi Hub",
 			SubTitle = "Blox Fruit by wzarii",
 			Size = UDim2.fromOffset(500, 400),
 			TabWidth = 180,
@@ -1439,7 +1439,7 @@ local A = (function()
 		task.delay(1, function()
 			pcall(function()
 				Library:Notify({
-					Title = "Duy Hub",
+					Title = "Topi Hub",
 					Content = "Bam logo hoac phim LeftControl de an / hien GUI.",
 					Duration = 5,
 				})
@@ -1461,8 +1461,8 @@ local A = (function()
 	function API.CreateNoti(s)
 		s = s or {}
 		local title = s.Title
-		if title == nil or title == "" or title == "DuyHub" then
-			title = "DuyHub"
+		if title == nil or title == "" or title == "Duyhub" then
+			title = "Duyhub"
 		end
 		pcall(function()
 			Library:Notify({
@@ -1474,11 +1474,11 @@ local A = (function()
 	end
 	return API
 end)()
-getgenv().DuyTranslator = (function()
+getgenv().TopiTranslator = (function()
 	local HttpService = game:GetService("HttpService")
 	local CoreGui = game:GetService("CoreGui")
-	local BASE = "https://raw.githubusercontent.com/46ggihut-beep/Duy-lang/main/lang/"
-	local CACHE_DIR = "DuyHub/lang"
+	local BASE = "https://raw.githubusercontent.com/46ggihut-beep/topi-lang/main/lang/"
+	local CACHE_DIR = "Duyhub/lang"
 	local T = { Enabled = false }
 	local exact, patterns = {}, {}
 	local weak = { __mode = "k" }
@@ -2186,11 +2186,11 @@ do
 	local Players = game:GetService("Players")
 	local lp = Players.LocalPlayer
 	local env = getgenv()
-	local UI_KEY = "Show DuyHub Status UI"
+	local UI_KEY = "Show Duyhub Status UI"
 	local PURPLE = Color3.fromRGB(150, 90, 255)
 	local BG = Color3.fromRGB(18, 12, 30)
 	local function tr(s)
-		local T = getgenv().DuyTranslator
+		local T = getgenv().TopiTranslator
 		if T and T.Translate then
 			local ok, r = pcall(T.Translate, s)
 			if ok and type(r) == "string" then
@@ -2500,14 +2500,14 @@ do
 		return lp:WaitForChild("PlayerGui")
 	end
 	local parent = getParent()
-	for _, n in ipairs({ "BananaCatStatusUI", "DuyHubStatusUI" }) do
+	for _, n in ipairs({ "BananaCatStatusUI", "DuyhubStatusUI" }) do
 		local old = parent:FindFirstChild(n)
 		if old then
 			old:Destroy()
 		end
 	end
 	local gui = Instance.new("ScreenGui")
-	gui.Name = "DuyHubStatusUI"
+	gui.Name = "DuyhubStatusUI"
 	gui.ResetOnSpawn = false
 	gui.IgnoreGuiInset = true
 	gui.DisplayOrder = 999
@@ -2560,14 +2560,14 @@ do
 		l.Parent = frame
 		return l
 	end
-	local titleLabel = makeLabel(tr("DuyHub Status"), PURPLE, 20, 1)
+	local titleLabel = makeLabel(tr("Duyhub Status"), PURPLE, 20, 1)
 	local statusLabel = makeLabel("Status : ...", Color3.fromRGB(255, 255, 255), 18, 2)
 	local lastStatus
 	local function refresh()
 		local active = computeActive()
 		local text = (override and tick() < overrideUntil) and tr(override) or autoStatus(active)
 		local st = tr("Status") .. " : " .. text
-		local title = tr("DuyHub Status")
+		local title = tr("Duyhub Status")
 		if titleLabel.Text ~= title then
 			titleLabel.Text = title
 		end
@@ -2584,9 +2584,9 @@ do
 			task.wait(0.3)
 		end
 	end)
-	local SectionStatusUI = PageStatusAndServer.CreateSection("DuyHub Status UI")
+	local SectionStatusUI = PageStatusAndServer.CreateSection("Duyhub Status UI")
 	SectionStatusUI.CreateToggle({
-		Title = "Show DuyHub Status UI",
+		Title = "Show TopiHub Status UI",
 		Desc = "Show what the script is doing at the top of the screen",
 		Default = Settings[UI_KEY] == true,
 	}, function(v)
@@ -3550,17 +3550,17 @@ SectionServer.CreateButton({ Title = "Copy JobId" }, function()
 end)
 local G, K = {}, {}
 if not pcall(function()
-	readfile("DuyHub/Jobid.json")
+	readfile("Duyhub/Jobid.json")
 end) then
-	writefile("DuyHub/Jobid.json", game:GetService("HttpService"):JSONEncode(G))
+	writefile("Duyhub/Jobid.json", game:GetService("HttpService"):JSONEncode(G))
 end
 if not pcall(function()
-	readfile("DuyHub/NotSameServers.json")
+	readfile("Duyhub/NotSameServers.json")
 end) then
-	writefile("DuyHub/NotSameServers.json", game:GetService("HttpService"):JSONEncode(G))
+	writefile("Duyhub/NotSameServers.json", game:GetService("HttpService"):JSONEncode(G))
 end
 function CheckJobIdServer()
-	local R, m, E, l = {}, next, game:GetService("HttpService"):JSONDecode(readfile("DuyHub/Jobid.json"))
+	local R, m, E, l = {}, next, game:GetService("HttpService"):JSONDecode(readfile("Duyhub/Jobid.json"))
 	for Q, S in m, E, l do
 		table.insert(R, Q)
 	end
@@ -3608,7 +3608,7 @@ function HopServer(R, stop)
 						game:GetService("ReplicatedStorage").__ServerBrowser:InvokeServer("teleport", l)
 					end)
 					pcall(function()
-						writefile("DuyHub/Jobid.json", game:GetService("HttpService"):JSONEncode(K))
+						writefile("Duyhub/Jobid.json", game:GetService("HttpService"):JSONEncode(K))
 					end)
 					pcall(function()
 						getgenv().limit_type("clearAll")
@@ -3620,36 +3620,36 @@ function HopServer(R, stop)
 	end
 	local K = R or (Settings["Time Hop Server"] or 5)
 	require(game:GetService("ReplicatedStorage").Notification)
-		.new("<Color=Red>DuyHub : Wait " .. K .. "s [Hop Server]<Color=/>")
+		.new("<Color=Red>TopiHub : Wait " .. K .. "s [Hop Server]<Color=/>")
 		:Display()
 	while wait(K) do
 		if shouldStop() then
 			return
 		end
 		require(game:GetService("ReplicatedStorage").Notification)
-			.new("<Color=Red>DuyHub : Hop Server<Color=/>")
+			.new("<Color=Red>TopiHub : Hop Server<Color=/>")
 			:Display()
 		m()
 	end
 end
-DuyHub = DuyHub or {
-	API = "https://DuyHub.onrender.com",
-	Key = "Duy_8f3k29xz",
+TopiHub = TopiHub or {
+	API = "https://topihub.onrender.com",
+	Key = "topi_8f3k29xz",
 	Reported = {},
 	Cache = {},
 	LastHop = 0,
 	Busy = false,
 	Delay = 1,
 }
-function DuyHub.Request(method, path, body)
+function TopiHub.Request(method, path, body)
 	local fn = getgenv().ExploitReq or request or http_request
 	if not fn then
 		return nil
 	end
 	local ok, res = pcall(fn, {
-		Url = DuyHub.API .. path,
+		Url = TopiHub.API .. path,
 		Method = method,
-		Headers = { ["Content-Type"] = "application/json", ["x-key"] = DuyHub.Key },
+		Headers = { ["Content-Type"] = "application/json", ["x-key"] = TopiHub.Key },
 		Body = body and game:GetService("HttpService"):JSONEncode(body) or nil,
 	})
 	if ok and type(res) == "table" and res.StatusCode == 200 then
@@ -3657,8 +3657,8 @@ function DuyHub.Request(method, path, body)
 	end
 	return nil
 end
-function DuyHub.Report(name)
-	DuyHub.Request("POST", "/report", {
+function TopiHub.Report(name)
+	TopiHub.Request("POST", "/report", {
 		placeId = game.PlaceId,
 		jobId = game.JobId,
 		name = name,
@@ -3666,15 +3666,15 @@ function DuyHub.Report(name)
 		maxPlayers = game.Players.MaxPlayers,
 	})
 end
-function DuyHub.Remove(name)
-	DuyHub.Request("POST", "/remove", { jobId = game.JobId, name = name })
+function TopiHub.Remove(name)
+	TopiHub.Request("POST", "/remove", { jobId = game.JobId, name = name })
 end
-function DuyHub.Fetch(name)
-	local c = DuyHub.Cache[name]
+function TopiHub.Fetch(name)
+	local c = TopiHub.Cache[name]
 	if c and tick() - c.t < 3 then
 		return c.list
 	end
-	local body = DuyHub.Request("GET", "/api/" .. game:GetService("HttpService"):UrlEncode(name))
+	local body = TopiHub.Request("GET", "/api/" .. game:GetService("HttpService"):UrlEncode(name))
 	if not body then
 		return nil
 	end
@@ -3684,10 +3684,10 @@ function DuyHub.Fetch(name)
 	if not ok or type(list) ~= "table" then
 		return nil
 	end
-	DuyHub.Cache[name] = { t = tick(), list = list }
+	TopiHub.Cache[name] = { t = tick(), list = list }
 	return list
 end
-function DuyHub.Pick(list)
+function TopiHub.Pick(list)
 	for _, s in ipairs(list) do
 		local id = tostring(s.jobId or "")
 		if
@@ -3703,8 +3703,8 @@ function DuyHub.Pick(list)
 		end
 	end
 end
-function DuyHub.Hop(name, stop)
-	if DuyHub.Busy or tick() - DuyHub.LastHop < 10 or tick() < (DuyHub.EmptyUntil or 0) then
+function TopiHub.Hop(name, stop)
+	if TopiHub.Busy or tick() - TopiHub.LastHop < 10 or tick() < (TopiHub.EmptyUntil or 0) then
 		return true
 	end
 	local function stopped()
@@ -3714,15 +3714,15 @@ function DuyHub.Hop(name, stop)
 		local ok, r = pcall(stop)
 		return ok and r and true or false
 	end
-	DuyHub.Busy = true
+	TopiHub.Busy = true
 	local ok, done = pcall(function()
 		pcall(function()
 			require(game:GetService("ReplicatedStorage").Notification)
-				.new("<Color=Red>DuyHub : Hop sau " .. DuyHub.Delay .. "s, tat toggle de huy<Color=/>")
+				.new("<Color=Red>TopiHub : Hop sau " .. TopiHub.Delay .. "s, tat toggle de huy<Color=/>")
 				:Display()
 		end)
 		local t0 = tick()
-		while tick() - t0 < DuyHub.Delay do
+		while tick() - t0 < TopiHub.Delay do
 			if stopped() then
 				return true
 			end
@@ -3731,22 +3731,22 @@ function DuyHub.Hop(name, stop)
 		if stopped() then
 			return true
 		end
-		DuyHub.Cache[name] = nil
-		local list = DuyHub.Fetch(name)
-		local id = list and DuyHub.Pick(list)
+		TopiHub.Cache[name] = nil
+		local list = TopiHub.Fetch(name)
+		local id = list and TopiHub.Pick(list)
 		if not id then
-			DuyHub.EmptyUntil = tick() + 15
+			TopiHub.EmptyUntil = tick() + 15
 			return false
 		end
 		BF_HopTried[id] = tick()
-		DuyHub.LastHop = tick()
+		TopiHub.LastHop = tick()
 		game:GetService("ReplicatedStorage").__ServerBrowser:InvokeServer("teleport", id)
 		pcall(function()
 			getgenv().limit_type("clearAll")
 		end)
 		return true
 	end)
-	DuyHub.Busy = false
+	TopiHub.Busy = false
 	return ok and done or false
 end
 task.spawn(function()
@@ -3762,15 +3762,15 @@ task.spawn(function()
 			local okc, has = pcall(c[2])
 			if okc then
 				if has then
-					if not DuyHub.Reported[name] or tick() - (lastSent[name] or 0) >= 45 then
-						DuyHub.Reported[name] = true
+					if not TopiHub.Reported[name] or tick() - (lastSent[name] or 0) >= 45 then
+						TopiHub.Reported[name] = true
 						lastSent[name] = tick()
-						task.spawn(DuyHub.Report, name)
+						task.spawn(TopiHub.Report, name)
 					end
-				elseif DuyHub.Reported[name] then
-					DuyHub.Reported[name] = nil
+				elseif TopiHub.Reported[name] then
+					TopiHub.Reported[name] = nil
 					lastSent[name] = nil
-					task.spawn(DuyHub.Remove, name)
+					task.spawn(TopiHub.Remove, name)
 				end
 			end
 		end
@@ -3781,7 +3781,7 @@ function KataHopStep()
 	if not Settings["Hop Find Katakuri"] or CheckNameBoss("Cake Prince") then
 		return
 	end
-	DuyHub.Hop("Cake Prince", function()
+	TopiHub.Hop("Cake Prince", function()
 		return not Settings["Hop Find Katakuri"] or (CheckNameBoss("Cake Prince") and true or false)
 	end)
 end
@@ -3812,7 +3812,7 @@ function EliteHopStep()
 	local function stop()
 		return not Settings["Hop Server Elite Hunter"] or (BF_EliteBlocked())
 	end
-	if DuyHub.Hop("Elite", stop) then
+	if TopiHub.Hop("Elite", stop) then
 		return
 	end
 	HopServer(nil, stop)
@@ -3822,16 +3822,16 @@ SectionServer.CreateButton({ Title = "Hop Server" }, function()
 end)
 function HopLessAll()
 	require(game:GetService("ReplicatedStorage").Notification)
-		.new("<Color=Red>DuyHub : Hop Server<Color=/>")
+		.new("<Color=Red>TopiHub : Hop Server<Color=/>")
 		:Display()
 	local K, R, m, E = game.PlaceId, {}, "", os.date("!*t").hour
 	if
 		not pcall(function()
-			R = game:GetService("HttpService"):JSONDecode(readfile("DuyHub/NotSameServers.json"))
+			R = game:GetService("HttpService"):JSONDecode(readfile("Duyhub/NotSameServers.json"))
 		end)
 	then
 		table.insert(R, E)
-		writefile("DuyHub/NotSameServers.json", game:GetService("HttpService"):JSONEncode(R))
+		writefile("Duyhub/NotSameServers.json", game:GetService("HttpService"):JSONEncode(R))
 	end
 	function HopServerLess()
 		local l, Q =
@@ -3864,7 +3864,7 @@ function HopLessAll()
 						m = (function() if Q == tostring(l) then return false else return m end end)()
 					elseif tonumber(E) ~= tonumber(l) then
 						pcall(function()
-							delfile("DuyHub/NotSameServers.json")
+							delfile("Duyhub/NotSameServers.json")
 							R = {}
 							table.insert(R, E)
 						end)
@@ -3875,7 +3875,7 @@ function HopLessAll()
 					table.insert(R, Q)
 					wait()
 					pcall(function()
-						writefile("DuyHub/NotSameServers.json", game:GetService("HttpService"):JSONEncode(R))
+						writefile("Duyhub/NotSameServers.json", game:GetService("HttpService"):JSONEncode(R))
 						wait()
 						game:GetService("ReplicatedStorage").__ServerBrowser:InvokeServer("teleport", Q)
 						getgenv().limit_type("clearAll")
@@ -4172,17 +4172,17 @@ end)
 LocalPlayerMain = Main.CreatePage({ Page_Name = "LocalPlayer", Page_Title = "LocalPlayer" })
 SectionLocalPlayerMain = LocalPlayerMain.CreateSection("Local Player")
 local savedLang = Settings["Translate Language"]
-if not DuyTranslator.Langs[savedLang] then
+if not TopiTranslator.Langs[savedLang] then
 	savedLang = "Vietnamese"
 end
-DuyTranslator.SelectLang(savedLang)
+TopiTranslator.SelectLang(savedLang)
 SectionLocalPlayerMain.CreateDropdown({
 	Title = "Translate Language",
-	List = DuyTranslator.LangList,
+	List = TopiTranslator.LangList,
 	Default = savedLang,
 }, function(v)
 	SaveSettings("Translate Language", v)
-	DuyTranslator.SelectLang(v)
+	TopiTranslator.SelectLang(v)
 end)
 SectionLocalPlayerMain.CreateToggle(
 	{
@@ -4192,7 +4192,7 @@ SectionLocalPlayerMain.CreateToggle(
 	},
 	function(K)
 		SaveSettings("Auto Translate", K)
-		DuyTranslator.SetEnabled(K)
+		TopiTranslator.SetEnabled(K)
 	end
 )
 SectionLocalPlayerMain.CreateButton({ Title = "Stop Tween" }, function()
@@ -9587,7 +9587,7 @@ getgenv().BuddhaFarmToggle = SettingAutoFarmSection.CreateToggle(
 			local fruit = getgenv().BuddhaCurrentFruit()
 			if fruit ~= "Buddha-Buddha" then
 				A.CreateNoti({
-					Title = "DuyHub",
+					Title = "Duyhub",
 					Desc = fruit and ("Player is using fruit " .. fruit .. ", not Buddha")
 						or "Player has no fruit equipped, not Buddha",
 					ShowTime = 5,
@@ -9624,7 +9624,7 @@ MasteryFarmSection.CreateToggle(
 	function(V)
 		SaveSettings("Farm Mastery", V)
 		if V and not Settings["Start Farm"] then
-			A.CreateNoti({ Title = "DuyHub", Desc = "Turn On Start Farm Plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = "Turn On Start Farm Plz", ShowTime = 5 })
 		end
 	end
 )
@@ -9646,7 +9646,7 @@ FarmingMaterialSection.CreateToggle(
 	function(V)
 		SaveSettings("Farm Material", V)
 		if V and not Settings["Start Farm"] then
-			A.CreateNoti({ Title = "DuyHub", Desc = "Turn On Start Farm Plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = "Turn On Start Farm Plz", ShowTime = 5 })
 		end
 	end
 )
@@ -10529,7 +10529,7 @@ function FarmMethod()
 					wait(0.4)
 				end
 			else
-				-- [Duy] Het mob: bay toi spawn point (dung Y cua spawn) -> doi 0.4s -> teleport len Y+30
+				-- [Topi] Het mob: bay toi spawn point (dung Y cua spawn) -> doi 0.4s -> teleport len Y+30
 				-- -> bay toi spawn point ke tiep -> lap lai toi khi co mob.
 				local root = t.Character and t.Character:FindFirstChild("HumanoidRootPart")
 				if not root then
@@ -10789,7 +10789,7 @@ BossSoulReaperSection.CreateToggle(
 	{ Title = "Summon Soul Reaper", Desc = nil, Default = Settings["Summon Soul Reaper"] or false },
 	function(f)
 		if f and not Settings["Attack Soul Reaper"] then
-			A.CreateNoti({ Title = "DuyHub", Desc = "Turn On Attack Soul Reaper Plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = "Turn On Attack Soul Reaper Plz", ShowTime = 5 })
 		end
 		SaveSettings("Summon Soul Reaper", f)
 	end
@@ -10805,7 +10805,7 @@ BossDoughKingSection.CreateToggle(
 	{ Title = "Summon Dough King", Desc = nil, Default = Settings["Summon Dough King"] or false },
 	function(f)
 		if f and not Settings["Attack Dough King"] then
-			A.CreateNoti({ Title = "DuyHub", Desc = "Turn On Attack Dough King Plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = "Turn On Attack Dough King Plz", ShowTime = 5 })
 		end
 		if f then
 			spawn(function()
@@ -10823,7 +10823,7 @@ BossDoughKingSection.CreateToggle(
 	{ Title = "Hop Find Dough King", Desc = nil, Default = Settings["Hop Find Dough King"] or false },
 	function(f)
 		if f and not Settings["Attack Dough King"] then
-			A.CreateNoti({ Title = "DuyHub", Desc = "Turn On Attack Dough King Plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = "Turn On Attack Dough King Plz", ShowTime = 5 })
 		end
 		SaveSettings("Hop Find Dough King", f)
 	end
@@ -10839,7 +10839,7 @@ BossDarkbeardSection.CreateToggle(
 	{ Title = "Summon Darkbeard", Desc = nil, Default = Settings["Summon Darkbeard"] or false },
 	function(f)
 		if f and not Settings["Attack Darkbeard"] then
-			A.CreateNoti({ Title = "DuyHub", Desc = "Turn On Attack Darkbeard Plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = "Turn On Attack Darkbeard Plz", ShowTime = 5 })
 		end
 		SaveSettings("Summon Darkbeard", f)
 	end
@@ -10848,7 +10848,7 @@ BossDarkbeardSection.CreateToggle(
 	{ Title = "Hop Find Darkbeard", Desc = nil, Default = Settings["Hop Find Darkbeard"] or false },
 	function(f)
 		if f and not Settings["Attack Darkbeard"] then
-			A.CreateNoti({ Title = "DuyHub", Desc = "Turn On Attack Darkbeard Plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = "Turn On Attack Darkbeard Plz", ShowTime = 5 })
 		end
 		SaveSettings("Hop Find Darkbeard", f)
 	end
@@ -11683,7 +11683,7 @@ task.spawn(function()
 										return
 									else
 										A.CreateNoti({
-											Title = "DuyHub",
+											Title = "Duyhub",
 											Desc = "Waiting Elite Hunter",
 											ShowTime = 5,
 										})
@@ -11885,7 +11885,7 @@ do
 		end
 		if A and A.CreateNoti then
 			pcall(function()
-				A.CreateNoti({ Title = "DuyHub - Secret Quest", Desc = text, ShowTime = (extra and extra.Duration) or 5 })
+				A.CreateNoti({ Title = "Duyhub - Secret Quest", Desc = text, ShowTime = (extra and extra.Duration) or 5 })
 			end)
 		else
 			pcall(function()
@@ -17155,7 +17155,7 @@ function BuyMeleeGate(melee)
 	BuyMeleeSync()
 	return false
 end
-print("[DuyHub] Secret Quest (39) module loaded — section ở đầu Farming Other")
+print("[TopiHub] Secret Quest (39) module loaded — section ở đầu Farming Other")
 FishingSection = FarmotherMain.CreateSection("Fishing")
 FishingSection.CreateToggle(
 	{ Title = "Change Size Reel", Desc = nil, Default = Settings["Change Size Reel"] or false },
@@ -17806,7 +17806,7 @@ function AutoQuestDojo()
 				getgenv().QuestTrainer = { BeltName = "Red", CountKillMob = 0 }
 			else
 				A.CreateNoti({
-					Title = "DuyHub",
+					Title = "Duyhub",
 					Desc = "That's enough training for today... Come back tomorrow and we can continue.\10 or dont support Belt Currently",
 					ShowTime = 5,
 				})
@@ -18434,7 +18434,7 @@ BerrySection.CreateToggle(
 								end
 							end
 						else
-							A.CreateNoti({ Title = "DuyHub", Desc = "Waiting Berry spawn", ShowTime = 5 })
+							A.CreateNoti({ Title = "Duyhub", Desc = "Waiting Berry spawn", ShowTime = 5 })
 							if Settings["Hop Find Berry"] then
 								HopServer()
 							end
@@ -18643,7 +18643,7 @@ function RejoinCurrentServer()
 	end)
 	pcall(function()
 		require(game:GetService("ReplicatedStorage").Notification)
-			.new("<Color=Red>DuyHub : Rejoin Server<Color=/>")
+			.new("<Color=Red>TopiHub : Rejoin Server<Color=/>")
 			:Display()
 	end)
 	local ok = pcall(function()
@@ -18766,7 +18766,7 @@ function ObservationV2()
 					equiptool(NameWeapon(Settings["Select Weapon"]))
 				until not IsMobAlive(y) or not Settings["Auto UP Observation V2"]
 			else
-				A.CreateNoti({ Title = "DuyHub", Desc = "Waiting Boss Captain Elephant", ShowTime = 5 })
+				A.CreateNoti({ Title = "Duyhub", Desc = "Waiting Boss Captain Elephant", ShowTime = 5 })
 				wait(5)
 			end
 		elseif t:DistanceFromCharacter(Vector3.new(-12441.5908203125, 331.4884948730469, -7676.197265625)) < 10 then
@@ -18801,7 +18801,7 @@ function ObservationV2()
 								0
 							)
 						else
-							A.CreateNoti({ Title = "DuyHub", Desc = "Wating Fruit", ShowTime = 5 })
+							A.CreateNoti({ Title = "Duyhub", Desc = "Wating Fruit", ShowTime = 5 })
 							wait(3)
 						end
 					end
@@ -18873,7 +18873,7 @@ FarmObservationSection.CreateToggle(
 	},
 	function(y)
 		if y and not Settings["Farm Observation"] then
-			A.CreateNoti({ Title = "DuyHub", Desc = "Turn On Farm Observation plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = "Turn On Farm Observation plz", ShowTime = 5 })
 		end
 		SaveSettings("Farm Observation [ Hop Server ]", y)
 	end
@@ -19103,7 +19103,7 @@ AutoKillBossSection.CreateToggle(
 	{ Title = "Kill All Boss", Desc = nil, Default = Settings["Kill All Boss"] or false },
 	function(y)
 		if y and not Settings["Kill Boss"] then
-			A.CreateNoti({ Title = "DuyHub", Desc = "Turn On Kill Boss plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = "Turn On Kill Boss plz", ShowTime = 5 })
 		end
 		SaveSettings("Kill All Boss", y)
 	end
@@ -19492,7 +19492,7 @@ RaidsSection.CreateToggle(
 	{ Title = "Kill Aura Raid", Desc = "Island 4-5: kill any mob within 300 studs while farming (needs Auto Raid / Auto Multi Raid)", Default = Settings["Kill Aura Raid"] or false },
 	function(b)
 		if b and not (Settings["Auto Raid"] or Settings["Auto Multi Raid"]) then
-			A.CreateNoti({ Title = "DuyHub", Desc = "Turn On Auto Raid Plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = "Turn On Auto Raid Plz", ShowTime = 5 })
 		end
 		SaveSettings("Kill Aura Raid", b)
 		if b and not getgenv().__KillAuraRaidRunning then
@@ -19521,7 +19521,7 @@ RaidsSection.CreateToggle(
 	{ Title = "Hop Sever Raid", Desc = nil, Default = Settings["Hop Sever Raid"] or false },
 	function(b)
 		if b and not Settings["Auto Raid"] then
-			A.CreateNoti({ Title = "DuyHub", Desc = "Turn On Auto Raid Plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = "Turn On Auto Raid Plz", ShowTime = 5 })
 		end
 		SaveSettings("Hop Sever Raid", b)
 	end
@@ -20130,7 +20130,7 @@ function GetDungeonCards()
 	end
 	return cards
 end
-function AuDuyckDungeonCard()
+function AutoPickDungeonCard()
 	local prio = Settings["Select Card Priority"] or {}
 	local rank = {}
 	for i, name in ipairs(prio) do
@@ -20286,7 +20286,7 @@ DungeonSection.CreateToggle(
 		task.spawn(function()
 			while Settings["Auto Pick Card Dungeon"] do
 				task.wait(0.3)
-				local ok, res = pcall(AuDuyckDungeonCard)
+				local ok, res = pcall(AutoPickDungeonCard)
 				if not ok then
 					warn("[Auto Pick Card Dungeon Error]:", res)
 				elseif res then
@@ -21129,7 +21129,7 @@ function WarnOnce(b, l)
 	end
 	getgenv().__BFWarned[b] = tick()
 	pcall(function()
-		A.CreateNoti({ Title = "DuyHub", Desc = l, ShowTime = 5 })
+		A.CreateNoti({ Title = "Duyhub", Desc = l, ShowTime = 5 })
 	end)
 end
 SeaBeastStates = SeaBeastStates or setmetatable({}, { __mode = "k" })
@@ -21725,7 +21725,7 @@ ToggleFindMirage = FarmingSeaEventSection.CreateToggle(
 							getgenv().TweenBoat:Pause()
 							getgenv().TweenBoat:Cancel()
 						end
-						A.CreateNoti({ Title = "DuyHub", Desc = "Mirage Island Spawned", ShowTime = 5 })
+						A.CreateNoti({ Title = "Duyhub", Desc = "Mirage Island Spawned", ShowTime = 5 })
 						ToggleFindMirage:SetStage(false)
 						wait(5)
 					end
@@ -21757,7 +21757,7 @@ KitsuneEventSection.CreateToggle(
 	function(y)
 		if y then
 			A.CreateNoti({
-				Title = "DuyHub",
+				Title = "Duyhub",
 				Desc = "Turn On after Status Full Moon|( Will Full Moon In >= 0 Minutes )",
 				ShowTime = 5,
 			})
@@ -22200,7 +22200,7 @@ function AutoFindLeviathan()
 			getgenv().TweenBoatBack:Pause()
 			getgenv().TweenBoatBack:Cancel()
 		end
-		A.CreateNoti({ Title = "DuyHub", Desc = "Frozen Dimension Spawned", ShowTime = 5 })
+		A.CreateNoti({ Title = "Duyhub", Desc = "Frozen Dimension Spawned", ShowTime = 5 })
 		if getgenv().RespawnLeviathan and Settings["Webhook Find Leviathan"] then
 			getgenv().RespawnLeviathan = false
 			WebhookFindLeviathan()
@@ -22455,7 +22455,7 @@ LeviathanEventSection.CreateToggle(
 	},
 	function(s)
 		if s and not Settings["Auto Attack Leviathan"] then
-			A.CreateNoti({ Title = "DuyHub", Desc = "Turn On Auto Attack Leviathan, plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = "Turn On Auto Attack Leviathan, plz", ShowTime = 5 })
 		end
 		SaveSettings("Attack Multi Segments Leviathan", s)
 	end
@@ -22835,7 +22835,7 @@ function ShootHeartLeviathan()
 				toTarget(b.Harpoon.Seat.CFrame)
 			end
 		else
-			A.CreateNoti({ Title = "DuyHub", Desc = "Successfully Fire Shoot Heart Leviathan", ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = "Successfully Fire Shoot Heart Leviathan", ShowTime = 5 })
 			wait(5)
 		end
 	end
@@ -23407,11 +23407,11 @@ end
 local b = { "V2InProgress", "V3InProgress", "V2TurnInReady", "V3TurnInReady" }
 function AutoUpgradeRaceDraco()
 	if game.Players.LocalPlayer.Data.Race.Value ~= "Draco" then
-		A.CreateNoti({ Title = "DuyHub", Desc = "Change Race Draco plz", ShowTime = 5 })
+		A.CreateNoti({ Title = "Duyhub", Desc = "Change Race Draco plz", ShowTime = 5 })
 		wait(5)
 		return
 	elseif DetectItemPlr("Primordial Reign") then
-		A.CreateNoti({ Title = "DuyHub", Desc = "Done V3 Draco", ShowTime = 5 })
+		A.CreateNoti({ Title = "Duyhub", Desc = "Done V3 Draco", ShowTime = 5 })
 		wait(5)
 		return
 	end
@@ -23671,7 +23671,7 @@ ToggleAutoTrialDraco = RaceDracoSection.CreateToggle(
 							end
 						else
 							if getgenv().DoneTrialDraco then
-								A.CreateNoti({ Title = "DuyHub", Desc = "Done Trial", ShowTime = 5 })
+								A.CreateNoti({ Title = "Duyhub", Desc = "Done Trial", ShowTime = 5 })
 								getgenv().DoneTrialDraco = false
 								ToggleAutoTrialDraco:SetStage(false)
 								return
@@ -23688,7 +23688,7 @@ ToggleAutoTrialDraco = RaceDracoSection.CreateToggle(
 								end
 							else
 								A.CreateNoti({
-									Title = "DuyHub",
+									Title = "Duyhub",
 									Desc = "Not have Prehistoric Island",
 									ShowTime = 5,
 								})
@@ -24697,7 +24697,7 @@ end
 function UpgradeRaceV2AndV3()
 	local m = CheckRace()
 	if m == " V3" then
-		A.CreateNoti({ Title = "DuyHub", Desc = "Done V3", ShowTime = 5 })
+		A.CreateNoti({ Title = "Duyhub", Desc = "Done V3", ShowTime = 5 })
 		wait(5)
 		return
 	end
@@ -24707,7 +24707,7 @@ function UpgradeRaceV2AndV3()
 	end
 	if m == " V1" then
 		if t.Data.Beli.Value < 500000 then
-			A.CreateNoti({ Title = "DuyHub", Desc = "Beli >= 500k", ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = "Beli >= 500k", ShowTime = 5 })
 			wait(5)
 			return
 		end
@@ -24789,7 +24789,7 @@ function UpgradeRaceV2AndV3()
 			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Wenlocktoad", "3")
 			return
 		elseif l == -1 then
-			A.CreateNoti({ Title = "DuyHub", Desc = "Beli >= 2m", ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = "Beli >= 2m", ShowTime = 5 })
 			wait(5)
 			return
 		end
@@ -24817,7 +24817,7 @@ function UpgradeRaceV2AndV3()
 					end
 				end
 			else
-				A.CreateNoti({ Title = "DuyHub", Desc = "Waiting Boss Spawn", ShowTime = 5 })
+				A.CreateNoti({ Title = "Duyhub", Desc = "Waiting Boss Spawn", ShowTime = 5 })
 				wait(5)
 			end
 		elseif l == "Mink V2" then
@@ -24958,7 +24958,7 @@ ToggleAutoGetFullyCyborg = RaceNormalSection.CreateToggle(
 	function(l)
 		SaveSettings("Auto Get Fully Cyborg", l)
 		if l and not Settings["Auto Get Cyborg"] then
-			A.CreateNoti({ Title = "DuyHub", Desc = "Turn On Auto Get Cyborg plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = "Turn On Auto Get Cyborg plz", ShowTime = 5 })
 		end
 	end
 )
@@ -24974,7 +24974,7 @@ RaceNormalSection.CreateToggle(
 )
 function GetCyborg()
 	if game.ReplicatedStorage.Remotes.CommF_:InvokeServer("CyborgTrainer", "Check") == 2 then
-		A.CreateNoti({ Title = "DuyHub", Desc = "Plz Turn Off", ShowTime = 5 })
+		A.CreateNoti({ Title = "Duyhub", Desc = "Plz Turn Off", ShowTime = 5 })
 		wait(5)
 		return
 	end
@@ -25130,7 +25130,7 @@ function GetRaceGhoul()
 		or game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Ectoplasm", "BuyCheck", 4, true) == 2
 		or game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Ectoplasm", "Change", 4, true) == 1
 	then
-		A.CreateNoti({ Title = "DuyHub", Desc = "Plz Turn Off", ShowTime = 5 })
+		A.CreateNoti({ Title = "Duyhub", Desc = "Plz Turn Off", ShowTime = 5 })
 		wait(5)
 		return
 	end
@@ -25240,7 +25240,7 @@ function GetRaceGhoul()
 			if Settings["Hop Server Get Ghoul"] then
 				SpecialHop("Cursed Captain")
 			end
-			A.CreateNoti({ Title = "DuyHub", Desc = "Wating Boss Spawn", ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = "Wating Boss Spawn", ShowTime = 5 })
 			wait(5)
 		end
 	end
@@ -25407,7 +25407,7 @@ function CollectBlueGear()
 end
 function PullLeverV4()
 	if not CheckItemInventory("Valkyrie Helm") or not CheckItemInventory("Mirror Fractal") then
-		A.CreateNoti({ Title = "DuyHub", Desc = "Not Valkyrie Helm or not Mirror Fractal", ShowTime = 5 })
+		A.CreateNoti({ Title = "Duyhub", Desc = "Not Valkyrie Helm or not Mirror Fractal", ShowTime = 5 })
 		wait(5)
 		return
 	end
@@ -25475,7 +25475,7 @@ function PullLeverV4()
 				fireproximityprompt(l.Lever.Prompt.ProximityPrompt, 1)
 			end
 		else
-			A.CreateNoti({ Title = "DuyHub", Desc = "Done Pull Lever", ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = "Done Pull Lever", ShowTime = 5 })
 			wait(5)
 		end
 	end
@@ -26325,7 +26325,7 @@ function DetectQuestRainBowHaki(R)
 end
 function GetRainBowHaki()
 	if game.ReplicatedStorage.Remotes.CommF_:InvokeServer("HornedMan") == 1 then
-		A.CreateNoti({ Title = "DuyHub", Desc = "Done Get Rainbow Haki", ShowTime = 5 })
+		A.CreateNoti({ Title = "Duyhub", Desc = "Done Get Rainbow Haki", ShowTime = 5 })
 		wait(5)
 		return
 	end
@@ -26354,7 +26354,7 @@ function GetRainBowHaki()
 				UsedualFlock()
 			until not IsMobAlive(g) or not Settings["Auto Get Rainbow Haki"]
 		else
-			A.CreateNoti({ Title = "DuyHub", Desc = "Waiting Boss Spawn", ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = "Waiting Boss Spawn", ShowTime = 5 })
 			wait(5)
 		end
 	end
@@ -26424,7 +26424,7 @@ function GuitarPuzzleProgress()
 			CommF:InvokeServer("gravestoneEvent", 2, true)
 			task.wait(1)
 		else
-			A.CreateNoti({ Title = "DuyHub", Desc = "Hop Full Moon", ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = "Hop Full Moon", ShowTime = 5 })
 			SpecialHop("FullMoon")
 		end
 	else
@@ -26540,12 +26540,12 @@ function AutoSoulGuitar()
 		game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("soulGuitarBuy", true)
 		== "[You already own this item.]"
 	then
-		A.CreateNoti({ Title = "DuyHub", Desc = "[You already own this item.]", ShowTime = 5 })
+		A.CreateNoti({ Title = "Duyhub", Desc = "[You already own this item.]", ShowTime = 5 })
 		task.wait(5)
 		return
 	end
 	if t.Data.Fragments.Value < 5000 then
-		A.CreateNoti({ Title = "DuyHub", Desc = "Frag >= 5k", ShowTime = 5 })
+		A.CreateNoti({ Title = "Duyhub", Desc = "Frag >= 5k", ShowTime = 5 })
 		wait(5)
 		return
 	end
@@ -26777,7 +26777,7 @@ function QuestGood4()
 				(Settings["Select Method Hop CDK1"] or {})["Hop Raid Castle [ Delay 20s Hop Because check Raids Castle ]"]
 			then
 				A.CreateNoti({
-					Title = "DuyHub",
+					Title = "Duyhub",
 					Desc = "Waiting 20s for check raid castle if dont have will Server",
 					ShowTime = 5,
 				})
@@ -26789,7 +26789,7 @@ function QuestGood4()
 					SpecialHop("Raid Castle")
 				end
 			else
-				A.CreateNoti({ Title = "DuyHub", Desc = "Waint Raid Castle", ShowTime = 5 })
+				A.CreateNoti({ Title = "Duyhub", Desc = "Waint Raid Castle", ShowTime = 5 })
 			end
 			wait(5)
 		end
@@ -26887,10 +26887,10 @@ function Questgood5()
 		TweenManager.CancelCurrent()
 	else
 		if Settings["Select Method Hop CDK1"] and Settings["Select Method Hop CDK1"]["Find Cake Queen"] then
-			A.CreateNoti({ Title = "DuyHub", Desc = 'Hop Server Find Cake Queen"', ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = 'Hop Server Find Cake Queen"', ShowTime = 5 })
 			HopServer()
 		else
-			A.CreateNoti({ Title = "DuyHub", Desc = 'Wating Cake Queen"', ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = 'Wating Cake Queen"', ShowTime = 5 })
 		end
 		wait(5)
 	end
@@ -27098,13 +27098,13 @@ function CheckMasterSword(g, R)
 end
 function GetCDK()
 	if not CheckItemInventory("Tushita") or not CheckItemInventory("Yama") then
-		A.CreateNoti({ Title = "DuyHub", Desc = "Get Tushita and Yama", ShowTime = 5 })
+		A.CreateNoti({ Title = "Duyhub", Desc = "Get Tushita and Yama", ShowTime = 5 })
 		wait(5)
 		return
 	end
 	if CheckItemInventory("Tushita") and (CheckItemInventory("Yama")) then
 		if not CheckMasterSword("Yama", 350) or not CheckMasterSword("Tushita", 350) then
-			A.CreateNoti({ Title = "DuyHub", Desc = "Mastery >= 350", ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = "Mastery >= 350", ShowTime = 5 })
 			wait(5)
 			return
 		end
@@ -27351,7 +27351,7 @@ function GetTushita()
 				end
 			end
 		else
-			A.CreateNoti({ Title = "DuyHub", Desc = "Rip Indra Dont Spawn", ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = "Rip Indra Dont Spawn", ShowTime = 5 })
 			wait(5)
 		end
 	end
@@ -27747,7 +27747,7 @@ GetItemsSection.CreateToggle(
 )
 function autoCraftSharkAnchor()
 	if CheckItemInventory("Shark Anchor") then
-		A.CreateNoti({ Title = "DuyHub", Desc = "Done Shark Anchor", ShowTime = 5 })
+		A.CreateNoti({ Title = "Duyhub", Desc = "Done Shark Anchor", ShowTime = 5 })
 		wait(5)
 		return
 	end
@@ -27801,7 +27801,7 @@ GetItemsSection.CreateToggle(
 )
 function AutoYorumini()
 	if CheckItemInventory("Dark Dagger") then
-		A.CreateNoti({ Title = "DuyHub", Desc = "u haved Yoru Mini", ShowTime = 5 })
+		A.CreateNoti({ Title = "Duyhub", Desc = "u haved Yoru Mini", ShowTime = 5 })
 		return
 	end
 	local g = CheckNameBoss("rip_indra True Form")
@@ -28196,7 +28196,7 @@ function AutoUpgradeWeapon(R)
 	if m then
 		R = NameMaterials[m]
 		if not R then
-			A.CreateNoti({ Title = "DuyHub", Desc = "Not Support Material" .. m .. "Sorry", ShowTime = 5 })
+			A.CreateNoti({ Title = "Duyhub", Desc = "Not Support Material" .. m .. "Sorry", ShowTime = 5 })
 			wait(5)
 			return
 		end
@@ -28519,7 +28519,7 @@ function AutoCraftinMagnetVol()
 			wait(2)
 		end
 	else
-		A.CreateNoti({ Title = "DuyHub", Desc = "Done Craft Volcanic Magnet", ShowTime = 5 })
+		A.CreateNoti({ Title = "Duyhub", Desc = "Done Craft Volcanic Magnet", ShowTime = 5 })
 		ToggleAutoCraftingVolcanicMagnet:SetStage(false)
 	end
 end
@@ -28608,7 +28608,7 @@ function AutoFindPrehistoric()
 			getgenv().TweenBoat:Pause()
 			getgenv().TweenBoat:Cancel()
 		end
-		A.CreateNoti({ Title = "DuyHub", Desc = "Prehistoric Island Spawned", ShowTime = 5 })
+		A.CreateNoti({ Title = "Duyhub", Desc = "Prehistoric Island Spawned", ShowTime = 5 })
 		ToggleAutoFindPrehistoricIsland:SetStage(false)
 		wait(5)
 	end
@@ -29865,10 +29865,10 @@ SectionWebhook.CreateToggle(
 	end
 )
 local b = {
-	Username = "Duy Hub",
+	Username = "Topi Hub",
 	AvatarURL = "https://images-ext-1.discordapp.net/external/9LSZu__Uvs7I0N8MWag-JmwF2iT-pHCHSe2UdixGEXQ/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/1262364141968949308/a_0c5fb64e2cbb35d029d73b44576c6a60.gif",
 	BannerURL = "https://cdn.discordapp.com/attachments/1017024488665264218/1262729537578471504/banner_server.jpg",
-	Title = "DuyHub Notification",
+	Title = "Duyhub Notification",
 	FooterText = "Binini Hub",
 	Color = 16776960,
 }
@@ -29966,7 +29966,7 @@ function Webhookprofile()
 			BannerURL = "https://cdn.discordapp.com/attachments/1017024488665264218/1262729537578471504/banner_server.jpg",
 			AvatarURL = "https://images-ext-1.discordapp.net/external/9LSZu__Uvs7I0N8MWag-JmwF2iT-pHCHSe2UdixGEXQ/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/1262364141968949308/a_0c5fb64e2cbb35d029d73b44576c6a60.gif",
 			Username = "Binini Hub",
-			Title = "DuyHub Notification",
+			Title = "Duyhub Notification",
 			FooterText = "Binini Hub",
 			FruitMinValue = 1000000,
 			ItemMinRarity = 3,
@@ -30461,7 +30461,7 @@ spawn(function()
 end)
 a.CreateButton({ Title = "Copy Config" }, function()
 	setclipboard(b((HttpService:JSONDecode(readfile(FolderName .. "/" .. SaveFileName)))))
-	A.CreateNoti({ Title = "DuyHub", Desc = "Successfully Copy Config", ShowTime = 5 })
+	A.CreateNoti({ Title = "Duyhub", Desc = "Successfully Copy Config", ShowTime = 5 })
 end)
 a.CreateBind({ Title = "Toggle GUI", Key = Enum.KeyCode.LeftControl }, function()
 	if A.Window then
@@ -30610,7 +30610,7 @@ if not getgenv().BananaCatMainLoop then
 		if tick() - lastHopTick >= 500 then
 			lastHopTick = tick()
 			pcall(function()
-				writefile("DuyHub/Jobid.json", HttpService:JSONEncode({}))
+				writefile("Duyhub/Jobid.json", HttpService:JSONEncode({}))
 			end)
 		end
 		pcall(function()
@@ -30709,7 +30709,7 @@ if not getgenv().BananaCatMainLoop then
 						if b then
 							SpecialHop(b)
 						else
-							A.CreateNoti({ Title = "DuyHub", Desc = "Full Sword Legendary", ShowTime = 5 })
+							A.CreateNoti({ Title = "Duyhub", Desc = "Full Sword Legendary", ShowTime = 5 })
 						end
 					end
 				end
@@ -30731,7 +30731,7 @@ task.spawn(function()
 	pcall(function()
 		local Lib = A.Library
 		if not Lib or type(Lib.NotifyYesNo) ~= "function" then
-			warn("[DuyFix] UI lib chưa có NotifyYesNo, bỏ qua notify dừng farm")
+			warn("[TopiFix] UI lib chưa có NotifyYesNo, bỏ qua notify dừng farm")
 			return
 		end
 		local FARM_PAGES = {
@@ -30781,7 +30781,7 @@ task.spawn(function()
 			return
 		end
 		Lib:NotifyYesNo({
-			Title = "Duy Hub",
+			Title = "Topi Hub",
 			Content = "Dừng all farm",
 			YesText = "Có",
 			NoText = "Không",
@@ -30795,7 +30795,7 @@ task.spawn(function()
 					n = n + 1
 					task.spawn(pcall, o.FunctionCreate.SetStage, false)
 				end
-				A.CreateNoti({ Title = "Duy Hub", Desc = "Đã tắt " .. n .. " toggle farm", ShowTime = 5 })
+				A.CreateNoti({ Title = "Topi Hub", Desc = "Đã tắt " .. n .. " toggle farm", ShowTime = 5 })
 			end,
 		})
 	end)
