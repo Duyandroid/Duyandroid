@@ -35,10 +35,10 @@ local function SafeDestroy(inst)
 end
 
 ----------------------------------------------------------------------
--- Config (save / load) - file: Duy/<TenNguoiChoi>-Duy.json
+-- Config (save / load) - file: Topi/<TenNguoiChoi>-Topi.json
 ----------------------------------------------------------------------
-Library.ConfigFolder = Duy"
-Library.ConfigSuffix = "-Duy.json"
+Library.ConfigFolder = "Topi"
+Library.ConfigSuffix = "-Topi.json"
 Library.AutoSave = true
 Library.Settings = {}
 local SavePending = false
@@ -309,24 +309,24 @@ end
 -- Chay lai script: xoa UI cu truoc khi tao UI moi
 do
 	local env = (type(getgenv) == "function" and getgenv()) or _G
-	local old = env.__DuyUI_Instance
+	local old = env.__TopiUI_Instance
 	if type(old) == "table" and old ~= Library and type(old._FinalUnload) == "function" then
 		pcall(function() old:_FinalUnload() end)
 	end
 	-- quet them GUI con sot (ban lib cu chua co registry / unload loi)
 	pcall(function()
 		for _, g in ipairs(GetGuiParent():GetChildren()) do
-			if g:IsA("ScreenGui") and g.Name:sub(1, 7) == "DuyUI_" then g:Destroy() end
+			if g:IsA("ScreenGui") and g.Name:sub(1, 7) == "TopiUI_" then g:Destroy() end
 		end
 	end)
-	env.__DuyUI_Instance = Library
+	env.__TopiUI_Instance = Library
 end
 
 local Gui
 local function GetGui()
 	if Gui and Gui.Parent then return Gui end
 	Gui = Create("ScreenGui", {
-		Name = "DuyUI_" .. HttpService:GenerateGUID(false):sub(1, 8),
+		Name = "TopiUI_" .. HttpService:GenerateGUID(false):sub(1, 8),
 		ResetOnSpawn = false, IgnoreGuiInset = true,
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling, DisplayOrder = 999,
 	})
@@ -439,7 +439,7 @@ local function SetDOF(on)
 			end
 			if not Glass.DOF or not Glass.DOF.Parent then
 				local e = Instance.new("DepthOfFieldEffect")
-				e.Name = "DuyGlassDOF"
+				e.Name = "TopiGlassDOF"
 				e.FarIntensity = 0
 				e.InFocusRadius = 0.1
 				e.NearIntensity = (Library.GlassParams[Library.TierId] or Library.GlassParams[3]).dof
@@ -460,7 +460,7 @@ end
 
 local function GlassPartNew(kind)
 	local p = Instance.new("Part")
-	p.Name = "DuyGlass"
+	p.Name = "TopiGlass"
 	-- SmoothPlastic cho Part nen (khong phai "lens") de khong con ve sang choi/phan chieu tren nen mo.
 	p.Material = (kind == "lens") and Enum.Material.Glass or Enum.Material.SmoothPlastic
 	p.Size = Vector3.new(1, 1, 0)
@@ -524,7 +524,7 @@ local function GlassStep()
 	if not Glass.Folder or Glass.Folder.Parent ~= cam then
 		SafeDestroy(Glass.Folder)
 		Glass.Folder = Instance.new("Folder")
-		Glass.Folder.Name = "DuyGlassFolder"
+		Glass.Folder.Name = "TopiGlassFolder"
 		Glass.Folder.Parent = cam
 		for _, it in ipairs(Glass.List) do it.Pool = {} end
 	end
@@ -2592,14 +2592,14 @@ end
 -- Window
 ----------------------------------------------------------------------
 ----------------------------------------------------------------------
--- Trap UI: neu script goi lib co dong "github ... Duy-lang" thi KHONG tao UI that,
+-- Trap UI: neu script goi lib co dong "github ... topi-lang" thi KHONG tao UI that,
 -- thay vao do hien man hinh full "hacker" (chi la hieu ung, khong lam gi that)
 ----------------------------------------------------------------------
 Library.TrapEnabled = true
 Library.TrapMessage = "UNAUTHORIZED SCRIPT DETECTED"
 -- dong can tim: phai co ca 2 chuoi nay tren CUNG 1 dong (khong phan biet hoa thuong)
-Library.TrapPattern = { "git" .. "hub", "Duy" .. "-lang" }
--- co the dat getgenv().__Duy_SCRIPT_SRC = "<noi dung script>" neu executor khong lay duoc source tu debug
+Library.TrapPattern = { "git" .. "hub", "topi" .. "-lang" }
+-- co the dat getgenv().__TOPI_SCRIPT_SRC = "<noi dung script>" neu executor khong lay duoc source tu debug
 local LibSource = (function()
 	local ok, info = pcall(debug.getinfo, 1, "S")
 	return ok and info and info.source or nil
@@ -2625,22 +2625,22 @@ end
 function Library:_TrapTriggered(cfg)
 	if not self.TrapEnabled then return false end
 	local env = (type(getgenv) == "function" and getgenv()) or _G
-	-- test nhanh: getgenv().Duy_TRAP_FORCE = true  -> luon hien trap UI (de kiem tra UI co chay khong)
-	if env.Duy_TRAP_FORCE then return true end
-	local dbg = env.Duy_TRAP_DEBUG
-	if SourceHasMarker(cfg and cfg.Source) or SourceHasMarker(env.__Duy_SCRIPT_SRC) then return true end
+	-- test nhanh: getgenv().TOPI_TRAP_FORCE = true  -> luon hien trap UI (de kiem tra UI co chay khong)
+	if env.TOPI_TRAP_FORCE then return true end
+	local dbg = env.TOPI_TRAP_DEBUG
+	if SourceHasMarker(cfg and cfg.Source) or SourceHasMarker(env.__TOPI_SCRIPT_SRC) then return true end
 	-- duyet stack: source cua cac chunk dang goi (script chinh chay bang loadstring co source = toan bo code)
 	for lvl = 2, 14 do
 		local ok, info = pcall(debug.getinfo, lvl, "S")
 		if not ok or not info then break end
 		local src = info.source
 		if dbg then
-			warn("[DuyTrap] level " .. lvl .. " source len=" .. tostring(type(src) == "string" and #src or src)
+			warn("[TopiTrap] level " .. lvl .. " source len=" .. tostring(type(src) == "string" and #src or src)
 				.. " head=" .. tostring(type(src) == "string" and src:sub(1, 40) or ""))
 		end
 		if type(src) == "string" and src ~= LibSource and SourceHasMarker(src) then return true end
 	end
-	if dbg then warn("[DuyTrap] khong tim thay dong github/Duy-lang trong source nao -> UI thuong") end
+	if dbg then warn("[TopiTrap] khong tim thay dong github/topi-lang trong source nao -> UI thuong") end
 	return false
 end
 
@@ -2661,13 +2661,13 @@ function Library:_ShowTrap()
 	local GREEN, RED, YEL, DIM = "#00ff66", "#ff3030", "#ffd000", "#1fa855"
 
 	local Root = Create("Frame", {
-		Name = "DuyTrap", Parent = gui, Size = UDim2.fromScale(1, 1), Position = UDim2.fromScale(0, 0),
+		Name = "TopiTrap", Parent = gui, Size = UDim2.fromScale(1, 1), Position = UDim2.fromScale(0, 0),
 		BackgroundColor3 = Color3.fromRGB(0, 8, 2), BorderSizePixel = 0, Active = true, ZIndex = 500,
 	})
 	local TopBar = Create("TextLabel", {
 		Parent = Root, Size = UDim2.new(1, 0, 0, 26), BackgroundColor3 = Color3.fromRGB(0, 30, 10), BorderSizePixel = 0,
 		Font = Enum.Font.Code, TextSize = 14, TextColor3 = Color3.fromRGB(0, 255, 102), TextXAlignment = Enum.TextXAlignment.Left,
-		Text = "  root@Duy:~# session --target " .. pname .. "   [ESTABLISHED]", ZIndex = 501,
+		Text = "  root@topi:~# session --target " .. pname .. "   [ESTABLISHED]", ZIndex = 501,
 	})
 	local Console = Create("TextLabel", {
 		Parent = Root, Position = UDim2.fromOffset(10, 32), Size = UDim2.new(1, -20, 1, -64),
@@ -2707,7 +2707,7 @@ function Library:_ShowTrap()
 			return TrapFont(DIM, string.format("0x%08X", math.random(0, 0x7FFFFFFF))) .. "  " .. TrapHex(8) .. " " .. TrapHex(8) .. "  " .. TrapHex(4)
 		end,
 		function() return TrapFont(RED, "[!] ") .. "bypassing module " .. TrapHex(3) .. " ... " .. TrapFont(RED, "FAILED") .. " -> retry" end,
-		function() return TrapFont(GREEN, "root@Duy:~# ") .. cmds[math.random(#cmds)] .. TrapIP() end,
+		function() return TrapFont(GREEN, "root@topi:~# ") .. cmds[math.random(#cmds)] .. TrapIP() end,
 		function() return TrapFont(GREEN, "[+] ") .. "pid " .. math.random(1000, 9999) .. " payload injected @ 0x" .. TrapHex(4) end,
 		function() return TrapFont(YEL, "[>] ") .. "exfil " .. files[math.random(#files)] .. " [" .. math.random(10, 100) .. "%]" end,
 		function() return TrapFont(DIM, TrapHex(24) .. TrapHex(12)) end,
@@ -2720,7 +2720,7 @@ function Library:_ShowTrap()
 		lines[#lines + 1] = s
 		if #lines > MAXL then table.remove(lines, 1) end
 	end
-	push(TrapFont(GREEN, "Duy-SHELL v6.6.6 ... booting"))
+	push(TrapFont(GREEN, "TOPI-SHELL v6.6.6 ... booting"))
 	push(TrapFont(GREEN, "[+] target locked: ") .. pname)
 
 	task.spawn(function()
@@ -2794,7 +2794,7 @@ function Library:CreateWindow(cfg)
 		MainCorner,
 		Stroke(Theme.AcrylicBorder, 1, 0.5),
 	})
-	local uiScale = Create("UIScale", { Name = "DuyScale", Parent = Main, Scale = startScale })
+	local uiScale = Create("UIScale", { Name = "TopiScale", Parent = Main, Scale = startScale })
 	Library._uiScale = startScale
 	Window._uiScale = uiScale
 	local BgGrad = Create("UIGradient", { Color = ColorSequence.new(Theme.GradientA, Theme.GradientB), Rotation = 90 })
@@ -3546,7 +3546,7 @@ if not self._searching then TabDisplay.Text = target.Title end
 	local HIDDEN_RATIO = 0.75
 
 	local toggle = Create("TextButton", {
-		Name = "DuyToggle", Parent = gui,
+		Name = "TopiToggle", Parent = gui,
 		Position = cfg.TTogglePosition or UDim2.fromOffset(20, 250),
 		Size = UDim2.fromOffset(TOGGLE_SIZE, TOGGLE_SIZE),
 		BackgroundColor3 = Color3.fromRGB(45, 45, 45), BackgroundTransparency = 0.2,
@@ -3597,7 +3597,7 @@ if not self._searching then TabDisplay.Text = target.Title end
 		if v == false and self._hinted ~= true then
 			self._hinted = true
 			Library:Notify({
-				Title = "DuyUI",
+				Title = "TopiUI",
 				Content = "Nhấn " .. KeyName(self.MinimizeKey) .. " hoặc bấm logo để ẩn/hiện UI.",
 				Duration = 5,
 			})
@@ -4108,19 +4108,19 @@ end
 
 ----------------------------------------------------------------------
 -- DEMO (nhung thang vao lib): chay du moi element de test. Tat bang cach dat RUN_DEMO = false
--- hoac getgenv().Duy_NO_DEMO = true truoc khi load lib (vd khi core.lua load lib bang loadstring)
+-- hoac getgenv().TOPI_NO_DEMO = true truoc khi load lib (vd khi core.lua load lib bang loadstring)
 ----------------------------------------------------------------------
 local RUN_DEMO = true
 do
 	local env = (type(getgenv) == "function" and getgenv()) or _G
-	if env.Duy_NO_DEMO then RUN_DEMO = false end
+	if env.TOPI_NO_DEMO then RUN_DEMO = false end
 end
 
 if RUN_DEMO then
 	task.spawn(function()
 		local ok, err = pcall(function()
 			local Win = Library:CreateWindow({
-				Title = "Duy Hub",
+				Title = "Topi Hub",
 				SubTitle = "Demo",
 				TabWidth = 160,
 				Size = UDim2.fromOffset(580, 460),
@@ -4132,7 +4132,7 @@ if RUN_DEMO then
 			----------------------------------------------------------
 			local Farm = Win:AddTab({ Title = "Farming" })
 			Farm:AddSection("Auto Farm")
-			Farm:AddParagraph({ Title = "DuyUI Demo", Content = "Test toan bo element cua lib. Keo / bam thu tung cai." })
+			Farm:AddParagraph({ Title = "TopiUI Demo", Content = "Test toan bo element cua lib. Keo / bam thu tung cai." })
 
 			Farm:AddDropdown("DemoWeapon", {
 				Title = "Select Weapon",
@@ -4165,7 +4165,7 @@ if RUN_DEMO then
 				Description = "Hien thong bao thuong",
 				ButtonText = "Click",
 				Callback = function()
-					Library:Notify({ Title = "DuyUI", Content = "Day la thong bao demo", SubContent = "Tu dong tat sau vai giay", Duration = 4 })
+					Library:Notify({ Title = "TopiUI", Content = "Day la thong bao demo", SubContent = "Tu dong tat sau vai giay", Duration = 4 })
 				end,
 			})
 			Farm:AddButton({
@@ -4229,7 +4229,7 @@ if RUN_DEMO then
 				Callback = function(k) print("[Demo] Keybind:", k) end,
 			})
 		end)
-		if not ok then warn("[DuyUI Demo] loi: " .. tostring(err)) end
+		if not ok then warn("[TopiUI Demo] loi: " .. tostring(err)) end
 	end)
 end
 
