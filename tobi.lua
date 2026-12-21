@@ -23,7 +23,7 @@ do
 		"RepairShipHoldUntil", "ReadyToDodge", "Doding", "__BF_TELEPORTING",
 	}
 	local function destroyGuis()
-		local names = { RedzFarmSwitch = true, ToshiroXzkHubStatusUI = true, BananaCatStatusUI = true, ToshiroXzkDiscordCard = true, SB_UI = true, ScreenGuiFly = true, SCGUI = true }
+		local names = { RedzFarmSwitch = true, TruongDuy_HubStatusUI = true, BananaCatStatusUI = true, ToshiroXzkDiscordCard = true, SB_UI = true, ScreenGuiFly = true, SCGUI = true }
 		local parents = {}
 		pcall(function() parents[#parents + 1] = game:GetService("CoreGui") end)
 		pcall(function() parents[#parents + 1] = game:GetService("Players").LocalPlayer:FindFirstChildOfClass("PlayerGui") end)
@@ -3716,7 +3716,7 @@ function HopServer(R, stop)
 		m()
 	end
 end
-ToshiroXzkHub = ToshiroXzkHub or {
+TruongDuy_Hub = TruongDuy_Hub or {
 	API = "https://topihub.onrender.com",
 	Key = "topi_8f3k29xz",
 	Reported = {},
@@ -3725,15 +3725,15 @@ ToshiroXzkHub = ToshiroXzkHub or {
 	Busy = false,
 	Delay = 1,
 }
-function ToshiroXzkHub.Request(method, path, body)
+function TruongDuy_Hub.Request(method, path, body)
 	local fn = getgenv().ExploitReq or request or http_request
 	if not fn then
 		return nil
 	end
 	local ok, res = pcall(fn, {
-		Url = ToshiroXzkHub.API .. path,
+		Url = TruongDuy_Hub.API .. path,
 		Method = method,
-		Headers = { ["Content-Type"] = "application/json", ["x-key"] = ToshiroXzkHub.Key },
+		Headers = { ["Content-Type"] = "application/json", ["x-key"] = TruongDuy_Hub.Key },
 		Body = body and game:GetService("HttpService"):JSONEncode(body) or nil,
 	})
 	if ok and type(res) == "table" and res.StatusCode == 200 then
@@ -3741,8 +3741,8 @@ function ToshiroXzkHub.Request(method, path, body)
 	end
 	return nil
 end
-function ToshiroXzkHub.Report(name)
-	ToshiroXzkHub.Request("POST", "/report", {
+function TruongDuy_Hub.Report(name)
+	TruongDuy_Hub.Request("POST", "/report", {
 		placeId = game.PlaceId,
 		jobId = game.JobId,
 		name = name,
@@ -3750,15 +3750,15 @@ function ToshiroXzkHub.Report(name)
 		maxPlayers = game.Players.MaxPlayers,
 	})
 end
-function ToshiroXzkHub.Remove(name)
-	ToshiroXzkHub.Request("POST", "/remove", { jobId = game.JobId, name = name })
+function TruongDuy_Hub.Remove(name)
+	TruongDuy_Hub.Request("POST", "/remove", { jobId = game.JobId, name = name })
 end
-function ToshiroXzkHub.Fetch(name)
-	local c = ToshiroXzkHub.Cache[name]
+function TruongDuy_Hub.Fetch(name)
+	local c = TruongDuy_Hub.Cache[name]
 	if c and tick() - c.t < 3 then
 		return c.list
 	end
-	local body = ToshiroXzkHub.Request("GET", "/api/" .. game:GetService("HttpService"):UrlEncode(name))
+	local body = TruongDuy_Hub.Request("GET", "/api/" .. game:GetService("HttpService"):UrlEncode(name))
 	if not body then
 		return nil
 	end
@@ -3768,10 +3768,10 @@ function ToshiroXzkHub.Fetch(name)
 	if not ok or type(list) ~= "table" then
 		return nil
 	end
-	ToshiroXzkHub.Cache[name] = { t = tick(), list = list }
+	TruongDuy_Hub.Cache[name] = { t = tick(), list = list }
 	return list
 end
-function ToshiroXzkHub.Pick(list)
+function TruongDuy_Hub.Pick(list)
 	for _, s in ipairs(list) do
 		local id = tostring(s.jobId or "")
 		if
@@ -3787,8 +3787,8 @@ function ToshiroXzkHub.Pick(list)
 		end
 	end
 end
-function ToshiroXzkHub.Hop(name, stop)
-	if ToshiroXzkHub.Busy or tick() - ToshiroXzkHub.LastHop < 10 or tick() < (ToshiroXzkHub.EmptyUntil or 0) then
+function TruongDuy_Hub.Hop(name, stop)
+	if TruongDuy_Hub.Busy or tick() - TruongDuy_Hub.LastHop < 10 or tick() < (TruongDuy_Hub.EmptyUntil or 0) then
 		return true
 	end
 	local function stopped()
@@ -3798,15 +3798,15 @@ function ToshiroXzkHub.Hop(name, stop)
 		local ok, r = pcall(stop)
 		return ok and r and true or false
 	end
-	ToshiroXzkHub.Busy = true
+	TruongDuy_Hub.Busy = true
 	local ok, done = pcall(function()
 		pcall(function()
 			require(game:GetService("ReplicatedStorage").Notification)
-				.new("<Color=Red>TruongDuy_Hub : Hop sau " .. ToshiroXzkHub.Delay .. "s, tat toggle de huy<Color=/>")
+				.new("<Color=Red>TruongDuy_Hub : Hop sau " .. TruongDuy_Hub.Delay .. "s, tat toggle de huy<Color=/>")
 				:Display()
 		end)
 		local t0 = tick()
-		while tick() - t0 < ToshiroXzkHub.Delay do
+		while tick() - t0 < TruongDuy_Hub.Delay do
 			if stopped() then
 				return true
 			end
@@ -3815,22 +3815,22 @@ function ToshiroXzkHub.Hop(name, stop)
 		if stopped() then
 			return true
 		end
-		ToshiroXzkHub.Cache[name] = nil
-		local list = ToshiroXzkHub.Fetch(name)
-		local id = list and ToshiroXzkHub.Pick(list)
+		TruongDuy_Hub.Cache[name] = nil
+		local list = TruongDuy_Hub.Fetch(name)
+		local id = list and TruongDuy_Hub.Pick(list)
 		if not id then
-			ToshiroXzkHub.EmptyUntil = tick() + 15
+			TruongDuy_Hub.EmptyUntil = tick() + 15
 			return false
 		end
 		BF_HopTried[id] = tick()
-		ToshiroXzkHub.LastHop = tick()
+		TruongDuy_Hub.LastHop = tick()
 		game:GetService("ReplicatedStorage").__ServerBrowser:InvokeServer("teleport", id)
 		pcall(function()
 			getgenv().limit_type("clearAll")
 		end)
 		return true
 	end)
-	ToshiroXzkHub.Busy = false
+	TruongDuy_Hub.Busy = false
 	return ok and done or false
 end
 task.spawn(function()
@@ -3846,15 +3846,15 @@ task.spawn(function()
 			local okc, has = pcall(c[2])
 			if okc then
 				if has then
-					if not ToshiroXzkHub.Reported[name] or tick() - (lastSent[name] or 0) >= 45 then
-						ToshiroXzkHub.Reported[name] = true
+					if not TruongDuy_Hub.Reported[name] or tick() - (lastSent[name] or 0) >= 45 then
+						TruongDuy_Hub.Reported[name] = true
 						lastSent[name] = tick()
-						task.spawn(ToshiroXzkHub.Report, name)
+						task.spawn(TruongDuy_Hub.Report, name)
 					end
-				elseif ToshiroXzkHub.Reported[name] then
-					ToshiroXzkHub.Reported[name] = nil
+				elseif TruongDuy_Hub.Reported[name] then
+					TruongDuy_Hub.Reported[name] = nil
 					lastSent[name] = nil
-					task.spawn(ToshiroXzkHub.Remove, name)
+					task.spawn(TruongDuy_Hub.Remove, name)
 				end
 			end
 		end
@@ -3865,7 +3865,7 @@ function KataHopStep()
 	if not Settings["Hop Find Katakuri"] or CheckNameBoss("Cake Prince") then
 		return
 	end
-	ToshiroXzkHub.Hop("Cake Prince", function()
+	TruongDuy_Hub.Hop("Cake Prince", function()
 		return not Settings["Hop Find Katakuri"] or (CheckNameBoss("Cake Prince") and true or false)
 	end)
 end
@@ -3896,7 +3896,7 @@ function EliteHopStep()
 	local function stop()
 		return not Settings["Hop Server Elite Hunter"] or (BF_EliteBlocked())
 	end
-	if ToshiroXzkHub.Hop("Elite", stop) then
+	if TruongDuy_Hub.Hop("Elite", stop) then
 		return
 	end
 	HopServer(nil, stop)
