@@ -670,16 +670,16 @@ getgenv().ExploitReq = (syn and syn.request)
 getgenv().request = getgenv().request or getgenv().ExploitReq
 task.spawn(function()
 	pcall(function()
-		local DISCORD_LINK = "https://discord.gg/XTBcrRA5ae"
+		local DISCORD_LINK = ""
 		local AUTO_REMOVE_AFTER = 15
 		local TweenService = game:GetService("TweenService")
 		local parent = (gethui and gethui()) or game:GetService("CoreGui")
-		local old = parent:FindFirstChild("TopiDiscordCard")
+		local old = parent:FindFirstChild("DuyDiscordCard")
 		if old then
 			old:Destroy()
 		end
 		local gui = Instance.new("ScreenGui")
-		gui.Name = "TopiDiscordCard"
+		gui.Name = "DuyDiscordCard"
 		gui.ResetOnSpawn = false
 		gui.IgnoreGuiInset = true
 		gui.DisplayOrder = 999
@@ -801,8 +801,8 @@ getgenv().__BF_Track(game:GetService("Players").LocalPlayer.Idled:Connect(functi
 	vu:Button2Up(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
 end))
 function BF_LoadUILibrary()
-	local URL = "https://raw.githubusercontent.com/46ggihut-beep/TopiUI/refs/heads/main/TopiUI_Lib.lua"
-	local CACHE = "Duyhub/topiui_lib_cache.lua"
+	local URL = "https://raw.githubusercontent.com/Duyandroid/Duyandroid/refs/heads/main/UI_Lib.lua"
+	local CACHE = "Duyhub/Duyui_lib_cache.lua"
 	local lastErr = "unknown"
 	local function build(src)
 		if type(src) ~= "string" or #src < 200 then
@@ -844,26 +844,26 @@ function BF_LoadUILibrary()
 		else
 			lastErr = tostring(body)
 		end
-		warn(("[TopiFix] tai UI that bai (lan %d/6): %s"):format(attempt, lastErr))
+		warn(("[DuyFix] tai UI that bai (lan %d/6): %s"):format(attempt, lastErr))
 		task.wait(math.min(attempt, 3))
 	end
 	local okc, cached = pcall(readfile, CACHE)
 	if okc then
 		local lib = build(cached)
 		if lib then
-			warn("[TopiFix] dung UI library tu cache")
+			warn("[DuyFix] dung UI library tu cache")
 			return lib
 		end
 	end
 	getgenv().LoadScript = nil
 	pcall(function()
 		game:GetService("StarterGui"):SetCore("SendNotification", {
-			Title = "Topi Hub",
+			Title = "Duy Hub",
 			Text = "Khong tai duoc UI (" .. tostring(lastErr):sub(1, 60) .. "). Hay execute lai.",
 			Duration = 10,
 		})
 	end)
-	error("[TopiFix] Khong tai duoc UI library: " .. tostring(lastErr), 0)
+	error("[DuyFix] Khong tai duoc UI library: " .. tostring(lastErr), 0)
 end
 local A = (function()
 	local Library = BF_LoadUILibrary()
@@ -893,7 +893,7 @@ local A = (function()
 		task.defer(function()
 			local ok, err = pcall(cb, table.unpack(args, 1, args.n))
 			if not ok then
-				warn("[TopiUI] initial callback error:", err)
+				warn("[DuyUI] initial callback error:", err)
 			end
 		end)
 	end
@@ -1330,7 +1330,7 @@ local A = (function()
 				end
 			end
 			function obj.GetNewList()
-				warn("[TopiUI] slider dropdown khong ho tro GetNewList")
+				warn("[DuyUI] slider dropdown khong ho tro GetNewList")
 			end
 			opt.FunctionCreate = obj
 			return obj
@@ -1399,7 +1399,7 @@ local A = (function()
 	end
 	function API.CreateMain(_)
 		local Window = Library:CreateWindow({
-			Title = "Topi Hub",
+			Title = "Duy Hub",
 			SubTitle = "Blox Fruit by wzarii",
 			Size = UDim2.fromOffset(500, 400),
 			TabWidth = 180,
@@ -1439,7 +1439,7 @@ local A = (function()
 		task.delay(1, function()
 			pcall(function()
 				Library:Notify({
-					Title = "Topi Hub",
+					Title = "Duy Hub",
 					Content = "Bam logo hoac phim LeftControl de an / hien GUI.",
 					Duration = 5,
 				})
@@ -2586,7 +2586,7 @@ do
 	end)
 	local SectionStatusUI = PageStatusAndServer.CreateSection("Duyhub Status UI")
 	SectionStatusUI.CreateToggle({
-		Title = "Show TopiHub Status UI",
+		Title = "Show DuyHub Status UI",
 		Desc = "Show what the script is doing at the top of the screen",
 		Default = Settings[UI_KEY] == true,
 	}, function(v)
@@ -3620,14 +3620,14 @@ function HopServer(R, stop)
 	end
 	local K = R or (Settings["Time Hop Server"] or 5)
 	require(game:GetService("ReplicatedStorage").Notification)
-		.new("<Color=Red>TopiHub : Wait " .. K .. "s [Hop Server]<Color=/>")
+		.new("<Color=Red>DuyHub : Wait " .. K .. "s [Hop Server]<Color=/>")
 		:Display()
 	while wait(K) do
 		if shouldStop() then
 			return
 		end
 		require(game:GetService("ReplicatedStorage").Notification)
-			.new("<Color=Red>TopiHub : Hop Server<Color=/>")
+			.new("<Color=Red>DuyHub : Hop Server<Color=/>")
 			:Display()
 		m()
 	end
@@ -3718,7 +3718,7 @@ function TopiHub.Hop(name, stop)
 	local ok, done = pcall(function()
 		pcall(function()
 			require(game:GetService("ReplicatedStorage").Notification)
-				.new("<Color=Red>TopiHub : Hop sau " .. TopiHub.Delay .. "s, tat toggle de huy<Color=/>")
+				.new("<Color=Red>DuyHub : Hop sau " .. TopiHub.Delay .. "s, tat toggle de huy<Color=/>")
 				:Display()
 		end)
 		local t0 = tick()
@@ -3822,7 +3822,7 @@ SectionServer.CreateButton({ Title = "Hop Server" }, function()
 end)
 function HopLessAll()
 	require(game:GetService("ReplicatedStorage").Notification)
-		.new("<Color=Red>TopiHub : Hop Server<Color=/>")
+		.new("<Color=Red>DuyHub : Hop Server<Color=/>")
 		:Display()
 	local K, R, m, E = game.PlaceId, {}, "", os.date("!*t").hour
 	if
@@ -17155,7 +17155,7 @@ function BuyMeleeGate(melee)
 	BuyMeleeSync()
 	return false
 end
-print("[TopiHub] Secret Quest (39) module loaded — section ở đầu Farming Other")
+print("[DuyHub] Secret Quest (39) module loaded — section ở đầu Farming Other")
 FishingSection = FarmotherMain.CreateSection("Fishing")
 FishingSection.CreateToggle(
 	{ Title = "Change Size Reel", Desc = nil, Default = Settings["Change Size Reel"] or false },
@@ -18643,7 +18643,7 @@ function RejoinCurrentServer()
 	end)
 	pcall(function()
 		require(game:GetService("ReplicatedStorage").Notification)
-			.new("<Color=Red>TopiHub : Rejoin Server<Color=/>")
+			.new("<Color=Red>DuyHub : Rejoin Server<Color=/>")
 			:Display()
 	end)
 	local ok = pcall(function()
@@ -29865,7 +29865,7 @@ SectionWebhook.CreateToggle(
 	end
 )
 local b = {
-	Username = "Topi Hub",
+	Username = "Duy Hub",
 	AvatarURL = "https://images-ext-1.discordapp.net/external/9LSZu__Uvs7I0N8MWag-JmwF2iT-pHCHSe2UdixGEXQ/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/1262364141968949308/a_0c5fb64e2cbb35d029d73b44576c6a60.gif",
 	BannerURL = "https://cdn.discordapp.com/attachments/1017024488665264218/1262729537578471504/banner_server.jpg",
 	Title = "Duyhub Notification",
@@ -30731,7 +30731,7 @@ task.spawn(function()
 	pcall(function()
 		local Lib = A.Library
 		if not Lib or type(Lib.NotifyYesNo) ~= "function" then
-			warn("[TopiFix] UI lib chưa có NotifyYesNo, bỏ qua notify dừng farm")
+			warn("[DuyFix] UI lib chưa có NotifyYesNo, bỏ qua notify dừng farm")
 			return
 		end
 		local FARM_PAGES = {
@@ -30781,7 +30781,7 @@ task.spawn(function()
 			return
 		end
 		Lib:NotifyYesNo({
-			Title = "Topi Hub",
+			Title = "Duy Hub",
 			Content = "Dừng all farm",
 			YesText = "Có",
 			NoText = "Không",
@@ -30795,7 +30795,7 @@ task.spawn(function()
 					n = n + 1
 					task.spawn(pcall, o.FunctionCreate.SetStage, false)
 				end
-				A.CreateNoti({ Title = "Topi Hub", Desc = "Đã tắt " .. n .. " toggle farm", ShowTime = 5 })
+				A.CreateNoti({ Title = "Duy Hub", Desc = "Đã tắt " .. n .. " toggle farm", ShowTime = 5 })
 			end,
 		})
 	end)
