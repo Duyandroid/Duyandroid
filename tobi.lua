@@ -744,8 +744,8 @@ local A = (function()
 	local UIS = game:GetService("UserInputService")
 	local API = { Options = {} }
 	local Options = API.Options
-	local LOGO = "rbxassetid://448231106833500"
-	local NOTI_ICON = "rbxassetid://448231106833500"
+	local LOGO = "rbxassetid://99174380611922"
+	local NOTI_ICON = "rbxassetid://99174380611922"
 	local BRAND = "TruongDuy Hub"
 	pcall(function()
 		if makefolder and isfolder and not isfolder("Banana Cat Hub") then
