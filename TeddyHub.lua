@@ -3874,7 +3874,7 @@ M.fn_686 = function(arg103)
 	return arg103
 end
 M.v125, M.v126 = pcall(function()
-	local v123, v124 = loadstring((M.fn_686(game:HttpGet("https://raw.githubusercontent.com/teddyhubdev/game/refs/heads/main/bnn"))))
+	local v123, v124 = loadstring((M.fn_686(game:HttpGet("https://raw.githubusercontent.com/Duyandroid/Duyandroid/refs/heads/main/teeddy.lua"))))
 	assert(v123, v124)
 	return v123()
 end)
@@ -4141,7 +4141,7 @@ Main.CreatePage({Page_Name = "Info", Page_Title = "Info"}).CreateSection("Info")
 		end
 	end
 	if setclipboardRef then
-		setclipboardRef("https://discord.gg/Nnmzr26KhY")
+		setclipboardRef("")
 		M.tbl2.uiLibrary.CreateNoti({Title = "TruongDuy", Desc = "Discord link copied successfully!", ShowTime = 5})
 	end
 	return
