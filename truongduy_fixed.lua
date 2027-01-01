@@ -9505,14 +9505,13 @@ function RK.Route_Sea1JungleZiplineRepair(__up)
                                 end
                             end
                         else
-                            break
+                            tbl = { Title = "Tween Speed" }
+                            tmp = upVal5("Bạn không có Hunter Cape. Tốc độ tối đa là 200 stud/giây.")
+                            tbl.Text = tmp
+                            upVal4:Notify(tbl)
+                            return 200
                         end
                     end
-                    tbl = { Title = "Tween Speed" }
-                    tmp = upVal5("Bạn không có Hunter Cape. Tốc độ tối đa là 200 stud/giây.")
-                    tbl.Text = tmp
-                    upVal4:Notify(tbl)
-                    return 200
                 end
             end
             numVal = {}
@@ -9564,14 +9563,13 @@ function RK.Route_Sea1JungleZiplineRepair(__up)
                         end
                     end
                 else
-                    break
+                    tbl = { Title = "Tween Speed" }
+                    tmp = upVal5("Bạn không có Hunter Cape. Tốc độ tối đa là 200 stud/giây.")
+                    tbl.Text = tmp
+                    upVal4:Notify(tbl)
+                    return 200
                 end
             end
-            tbl = { Title = "Tween Speed" }
-            tmp = upVal5("Bạn không có Hunter Cape. Tốc độ tối đa là 200 stud/giây.")
-            tbl.Text = tmp
-            upVal4:Notify(tbl)
-            return 200
         end
         getgenv().TweenSpeed = val5
         return val5
@@ -39126,28 +39124,28 @@ function RK.SeaEvent_Humanoid(__up)
                                                                     end
                                                                 else
                                                                     character = turnScale
+                                                                    upVal9.direction = getCurrent
+                                                                    if getCurrent then
+                                                                        upVal9.side = character
+                                                                    elseif val19 >= upVal9.reverseUntil then
+                                                                        upVal9.reverseUntil = val19 + 1.8
+                                                                        upVal9.clearAt = val19 + 3
+                                                                        getCurrent = if upVal9.side == 0 then 1 else upVal9.side
+                                                                        upVal9.side = getCurrent
+                                                                    end
+                                                                    getCurrent = math.max(upVal9.clearAt or 0, val19 + 1.5)
+                                                                    upVal9.clearAt = getCurrent
+                                                                    turnScale = val19 < upVal9.reverseUntil
+                                                                    if turnScale then
+                                                                        forward, dot = val25(0, -val20, val24)
+                                                                        getCurrent = dot > 15
+                                                                    else
+                                                                        getCurrent = turnScale
+                                                                    end
+                                                                    upVal9.rearClear = getCurrent
                                                                     break
                                                                 end
                                                             end
-                                                            upVal9.direction = getCurrent
-                                                            if getCurrent then
-                                                                upVal9.side = character
-                                                            elseif val19 >= upVal9.reverseUntil then
-                                                                upVal9.reverseUntil = val19 + 1.8
-                                                                upVal9.clearAt = val19 + 3
-                                                                getCurrent = if upVal9.side == 0 then 1 else upVal9.side
-                                                                upVal9.side = getCurrent
-                                                            end
-                                                            getCurrent = math.max(upVal9.clearAt or 0, val19 + 1.5)
-                                                            upVal9.clearAt = getCurrent
-                                                            turnScale = val19 < upVal9.reverseUntil
-                                                            if turnScale then
-                                                                forward, dot = val25(0, -val20, val24)
-                                                                getCurrent = dot > 15
-                                                            else
-                                                                getCurrent = turnScale
-                                                            end
-                                                            upVal9.rearClear = getCurrent
                                                         end
                                                         if upVal9.direction then
                                                             if nil >= val27 then
@@ -39229,28 +39227,28 @@ function RK.SeaEvent_Humanoid(__up)
                                                                 end
                                                             else
                                                                 character = turnScale
+                                                                upVal9.direction = getCurrent
+                                                                if getCurrent then
+                                                                    upVal9.side = character
+                                                                elseif val19 >= upVal9.reverseUntil then
+                                                                    upVal9.reverseUntil = val19 + 1.8
+                                                                    upVal9.clearAt = val19 + 3
+                                                                    getCurrent = if upVal9.side == 0 then 1 else upVal9.side
+                                                                    upVal9.side = getCurrent
+                                                                end
+                                                                getCurrent = math.max(upVal9.clearAt or 0, val19 + 1.5)
+                                                                upVal9.clearAt = getCurrent
+                                                                turnScale = val19 < upVal9.reverseUntil
+                                                                if turnScale then
+                                                                    forward, dot = val25(0, -val20, val24)
+                                                                    getCurrent = dot > 15
+                                                                else
+                                                                    getCurrent = turnScale
+                                                                end
+                                                                upVal9.rearClear = getCurrent
                                                                 break
                                                             end
                                                         end
-                                                        upVal9.direction = getCurrent
-                                                        if getCurrent then
-                                                            upVal9.side = character
-                                                        elseif val19 >= upVal9.reverseUntil then
-                                                            upVal9.reverseUntil = val19 + 1.8
-                                                            upVal9.clearAt = val19 + 3
-                                                            getCurrent = if upVal9.side == 0 then 1 else upVal9.side
-                                                            upVal9.side = getCurrent
-                                                        end
-                                                        getCurrent = math.max(upVal9.clearAt or 0, val19 + 1.5)
-                                                        upVal9.clearAt = getCurrent
-                                                        turnScale = val19 < upVal9.reverseUntil
-                                                        if turnScale then
-                                                            forward, dot = val25(0, -val20, val24)
-                                                            getCurrent = dot > 15
-                                                        else
-                                                            getCurrent = turnScale
-                                                        end
-                                                        upVal9.rearClear = getCurrent
                                                     end
                                                 end
                                                 if upVal9.position then
@@ -39388,28 +39386,28 @@ function RK.SeaEvent_Humanoid(__up)
                                                             end
                                                         else
                                                             character = turnScale
+                                                            upVal9.direction = getCurrent
+                                                            if getCurrent then
+                                                                upVal9.side = character
+                                                            elseif val19 >= upVal9.reverseUntil then
+                                                                upVal9.reverseUntil = val19 + 1.8
+                                                                upVal9.clearAt = val19 + 3
+                                                                getCurrent = if upVal9.side == 0 then 1 else upVal9.side
+                                                                upVal9.side = getCurrent
+                                                            end
+                                                            getCurrent = math.max(upVal9.clearAt or 0, val19 + 1.5)
+                                                            upVal9.clearAt = getCurrent
+                                                            turnScale = val19 < upVal9.reverseUntil
+                                                            if turnScale then
+                                                                forward, dot = val25(0, -val20, val24)
+                                                                getCurrent = dot > 15
+                                                            else
+                                                                getCurrent = turnScale
+                                                            end
+                                                            upVal9.rearClear = getCurrent
                                                             break
                                                         end
                                                     end
-                                                    upVal9.direction = getCurrent
-                                                    if getCurrent then
-                                                        upVal9.side = character
-                                                    elseif val19 >= upVal9.reverseUntil then
-                                                        upVal9.reverseUntil = val19 + 1.8
-                                                        upVal9.clearAt = val19 + 3
-                                                        getCurrent = if upVal9.side == 0 then 1 else upVal9.side
-                                                        upVal9.side = getCurrent
-                                                    end
-                                                    getCurrent = math.max(upVal9.clearAt or 0, val19 + 1.5)
-                                                    upVal9.clearAt = getCurrent
-                                                    turnScale = val19 < upVal9.reverseUntil
-                                                    if turnScale then
-                                                        forward, dot = val25(0, -val20, val24)
-                                                        getCurrent = dot > 15
-                                                    else
-                                                        getCurrent = turnScale
-                                                    end
-                                                    upVal9.rearClear = getCurrent
                                                 end
                                                 if upVal9.direction then
                                                     if nil >= val27 then
@@ -39491,28 +39489,28 @@ function RK.SeaEvent_Humanoid(__up)
                                                         end
                                                     else
                                                         character = turnScale
+                                                        upVal9.direction = getCurrent
+                                                        if getCurrent then
+                                                            upVal9.side = character
+                                                        elseif val19 >= upVal9.reverseUntil then
+                                                            upVal9.reverseUntil = val19 + 1.8
+                                                            upVal9.clearAt = val19 + 3
+                                                            getCurrent = if upVal9.side == 0 then 1 else upVal9.side
+                                                            upVal9.side = getCurrent
+                                                        end
+                                                        getCurrent = math.max(upVal9.clearAt or 0, val19 + 1.5)
+                                                        upVal9.clearAt = getCurrent
+                                                        turnScale = val19 < upVal9.reverseUntil
+                                                        if turnScale then
+                                                            forward, dot = val25(0, -val20, val24)
+                                                            getCurrent = dot > 15
+                                                        else
+                                                            getCurrent = turnScale
+                                                        end
+                                                        upVal9.rearClear = getCurrent
                                                         break
                                                     end
                                                 end
-                                                upVal9.direction = getCurrent
-                                                if getCurrent then
-                                                    upVal9.side = character
-                                                elseif val19 >= upVal9.reverseUntil then
-                                                    upVal9.reverseUntil = val19 + 1.8
-                                                    upVal9.clearAt = val19 + 3
-                                                    getCurrent = if upVal9.side == 0 then 1 else upVal9.side
-                                                    upVal9.side = getCurrent
-                                                end
-                                                getCurrent = math.max(upVal9.clearAt or 0, val19 + 1.5)
-                                                upVal9.clearAt = getCurrent
-                                                turnScale = val19 < upVal9.reverseUntil
-                                                if turnScale then
-                                                    forward, dot = val25(0, -val20, val24)
-                                                    getCurrent = dot > 15
-                                                else
-                                                    getCurrent = turnScale
-                                                end
-                                                upVal9.rearClear = getCurrent
                                             end
                                             turnScale = nil
                                             response = math.min
@@ -39634,28 +39632,28 @@ function RK.SeaEvent_Humanoid(__up)
                                                                 end
                                                             else
                                                                 character = turnScale
+                                                                upVal9.direction = getCurrent
+                                                                if getCurrent then
+                                                                    upVal9.side = character
+                                                                elseif val19 >= upVal9.reverseUntil then
+                                                                    upVal9.reverseUntil = val19 + 1.8
+                                                                    upVal9.clearAt = val19 + 3
+                                                                    getCurrent = if upVal9.side == 0 then 1 else upVal9.side
+                                                                    upVal9.side = getCurrent
+                                                                end
+                                                                getCurrent = math.max(upVal9.clearAt or 0, val19 + 1.5)
+                                                                upVal9.clearAt = getCurrent
+                                                                turnScale = val19 < upVal9.reverseUntil
+                                                                if turnScale then
+                                                                    forward, dot = val25(0, -val20, val24)
+                                                                    getCurrent = dot > 15
+                                                                else
+                                                                    getCurrent = turnScale
+                                                                end
+                                                                upVal9.rearClear = getCurrent
                                                                 break
                                                             end
                                                         end
-                                                        upVal9.direction = getCurrent
-                                                        if getCurrent then
-                                                            upVal9.side = character
-                                                        elseif val19 >= upVal9.reverseUntil then
-                                                            upVal9.reverseUntil = val19 + 1.8
-                                                            upVal9.clearAt = val19 + 3
-                                                            getCurrent = if upVal9.side == 0 then 1 else upVal9.side
-                                                            upVal9.side = getCurrent
-                                                        end
-                                                        getCurrent = math.max(upVal9.clearAt or 0, val19 + 1.5)
-                                                        upVal9.clearAt = getCurrent
-                                                        turnScale = val19 < upVal9.reverseUntil
-                                                        if turnScale then
-                                                            forward, dot = val25(0, -val20, val24)
-                                                            getCurrent = dot > 15
-                                                        else
-                                                            getCurrent = turnScale
-                                                        end
-                                                        upVal9.rearClear = getCurrent
                                                     end
                                                     if upVal9.direction then
                                                         if nil >= val27 then
@@ -39737,28 +39735,28 @@ function RK.SeaEvent_Humanoid(__up)
                                                             end
                                                         else
                                                             character = turnScale
+                                                            upVal9.direction = getCurrent
+                                                            if getCurrent then
+                                                                upVal9.side = character
+                                                            elseif val19 >= upVal9.reverseUntil then
+                                                                upVal9.reverseUntil = val19 + 1.8
+                                                                upVal9.clearAt = val19 + 3
+                                                                getCurrent = if upVal9.side == 0 then 1 else upVal9.side
+                                                                upVal9.side = getCurrent
+                                                            end
+                                                            getCurrent = math.max(upVal9.clearAt or 0, val19 + 1.5)
+                                                            upVal9.clearAt = getCurrent
+                                                            turnScale = val19 < upVal9.reverseUntil
+                                                            if turnScale then
+                                                                forward, dot = val25(0, -val20, val24)
+                                                                getCurrent = dot > 15
+                                                            else
+                                                                getCurrent = turnScale
+                                                            end
+                                                            upVal9.rearClear = getCurrent
                                                             break
                                                         end
                                                     end
-                                                    upVal9.direction = getCurrent
-                                                    if getCurrent then
-                                                        upVal9.side = character
-                                                    elseif val19 >= upVal9.reverseUntil then
-                                                        upVal9.reverseUntil = val19 + 1.8
-                                                        upVal9.clearAt = val19 + 3
-                                                        getCurrent = if upVal9.side == 0 then 1 else upVal9.side
-                                                        upVal9.side = getCurrent
-                                                    end
-                                                    getCurrent = math.max(upVal9.clearAt or 0, val19 + 1.5)
-                                                    upVal9.clearAt = getCurrent
-                                                    turnScale = val19 < upVal9.reverseUntil
-                                                    if turnScale then
-                                                        forward, dot = val25(0, -val20, val24)
-                                                        getCurrent = dot > 15
-                                                    else
-                                                        getCurrent = turnScale
-                                                    end
-                                                    upVal9.rearClear = getCurrent
                                                 end
                                             end
                                             if upVal9.position then
@@ -39896,28 +39894,28 @@ function RK.SeaEvent_Humanoid(__up)
                                                         end
                                                     else
                                                         character = turnScale
+                                                        upVal9.direction = getCurrent
+                                                        if getCurrent then
+                                                            upVal9.side = character
+                                                        elseif val19 >= upVal9.reverseUntil then
+                                                            upVal9.reverseUntil = val19 + 1.8
+                                                            upVal9.clearAt = val19 + 3
+                                                            getCurrent = if upVal9.side == 0 then 1 else upVal9.side
+                                                            upVal9.side = getCurrent
+                                                        end
+                                                        getCurrent = math.max(upVal9.clearAt or 0, val19 + 1.5)
+                                                        upVal9.clearAt = getCurrent
+                                                        turnScale = val19 < upVal9.reverseUntil
+                                                        if turnScale then
+                                                            forward, dot = val25(0, -val20, val24)
+                                                            getCurrent = dot > 15
+                                                        else
+                                                            getCurrent = turnScale
+                                                        end
+                                                        upVal9.rearClear = getCurrent
                                                         break
                                                     end
                                                 end
-                                                upVal9.direction = getCurrent
-                                                if getCurrent then
-                                                    upVal9.side = character
-                                                elseif val19 >= upVal9.reverseUntil then
-                                                    upVal9.reverseUntil = val19 + 1.8
-                                                    upVal9.clearAt = val19 + 3
-                                                    getCurrent = if upVal9.side == 0 then 1 else upVal9.side
-                                                    upVal9.side = getCurrent
-                                                end
-                                                getCurrent = math.max(upVal9.clearAt or 0, val19 + 1.5)
-                                                upVal9.clearAt = getCurrent
-                                                turnScale = val19 < upVal9.reverseUntil
-                                                if turnScale then
-                                                    forward, dot = val25(0, -val20, val24)
-                                                    getCurrent = dot > 15
-                                                else
-                                                    getCurrent = turnScale
-                                                end
-                                                upVal9.rearClear = getCurrent
                                             end
                                             if upVal9.direction then
                                                 if nil >= val27 then
@@ -39999,28 +39997,28 @@ function RK.SeaEvent_Humanoid(__up)
                                                     end
                                                 else
                                                     character = turnScale
+                                                    upVal9.direction = getCurrent
+                                                    if getCurrent then
+                                                        upVal9.side = character
+                                                    elseif val19 >= upVal9.reverseUntil then
+                                                        upVal9.reverseUntil = val19 + 1.8
+                                                        upVal9.clearAt = val19 + 3
+                                                        getCurrent = if upVal9.side == 0 then 1 else upVal9.side
+                                                        upVal9.side = getCurrent
+                                                    end
+                                                    getCurrent = math.max(upVal9.clearAt or 0, val19 + 1.5)
+                                                    upVal9.clearAt = getCurrent
+                                                    turnScale = val19 < upVal9.reverseUntil
+                                                    if turnScale then
+                                                        forward, dot = val25(0, -val20, val24)
+                                                        getCurrent = dot > 15
+                                                    else
+                                                        getCurrent = turnScale
+                                                    end
+                                                    upVal9.rearClear = getCurrent
                                                     break
                                                 end
                                             end
-                                            upVal9.direction = getCurrent
-                                            if getCurrent then
-                                                upVal9.side = character
-                                            elseif val19 >= upVal9.reverseUntil then
-                                                upVal9.reverseUntil = val19 + 1.8
-                                                upVal9.clearAt = val19 + 3
-                                                getCurrent = if upVal9.side == 0 then 1 else upVal9.side
-                                                upVal9.side = getCurrent
-                                            end
-                                            getCurrent = math.max(upVal9.clearAt or 0, val19 + 1.5)
-                                            upVal9.clearAt = getCurrent
-                                            turnScale = val19 < upVal9.reverseUntil
-                                            if turnScale then
-                                                forward, dot = val25(0, -val20, val24)
-                                                getCurrent = dot > 15
-                                            else
-                                                getCurrent = turnScale
-                                            end
-                                            upVal9.rearClear = getCurrent
                                         end
                                         if val19 < upVal9.reverseUntil then
                                             character = if upVal9.rearClear then -0.75 else 0
@@ -42245,11 +42243,10 @@ function RK.SeaEvent_AutoPrehistoricFully(__up)
                                                                                     return
                                                                                 end
                                                                             end
-                                                                            break
+                                                                            val2(false, false, true, val4, val5, false)
+                                                                            return
                                                                         end
                                                                     end
-                                                                    val2(false, false, true, val4, val5, false)
-                                                                    return
                                                                 end
                                                             end
                                                             if not val7 then
@@ -42340,11 +42337,10 @@ function RK.SeaEvent_AutoPrehistoricFully(__up)
                                                                 return
                                                             end
                                                         end
-                                                        break
+                                                        val2(false, false, true, val4, val5, false)
+                                                        return
                                                     end
                                                 end
-                                                val2(false, false, true, val4, val5, false)
-                                                return
                                             end
                                         end
                                         if not val7 then
@@ -42494,11 +42490,10 @@ function RK.SeaEvent_AutoPrehistoricFully(__up)
                                                                         return
                                                                     end
                                                                 end
-                                                                break
+                                                                val2(false, false, true, val4, val5, false)
+                                                                return
                                                             end
                                                         end
-                                                        val2(false, false, true, val4, val5, false)
-                                                        return
                                                     end
                                                 end
                                                 if not val7 then
@@ -42589,11 +42584,10 @@ function RK.SeaEvent_AutoPrehistoricFully(__up)
                                                     return
                                                 end
                                             end
-                                            break
+                                            val2(false, false, true, val4, val5, false)
+                                            return
                                         end
                                     end
-                                    val2(false, false, true, val4, val5, false)
-                                    return
                                 end
                             end
                             if not val7 then
@@ -42807,11 +42801,10 @@ function RK.SeaEvent_AutoPrehistoricFully(__up)
                                                                             return
                                                                         end
                                                                     end
-                                                                    break
+                                                                    upVal2(false, false, true, val4, val5, false)
+                                                                    return
                                                                 end
                                                             end
-                                                            upVal2(false, false, true, val4, val5, false)
-                                                            return
                                                         end
                                                     end
                                                     if not val7 then
@@ -42902,11 +42895,10 @@ function RK.SeaEvent_AutoPrehistoricFully(__up)
                                                         return
                                                     end
                                                 end
-                                                break
+                                                upVal2(false, false, true, val4, val5, false)
+                                                return
                                             end
                                         end
-                                        upVal2(false, false, true, val4, val5, false)
-                                        return
                                     end
                                 end
                                 if not val7 then
@@ -43056,11 +43048,10 @@ function RK.SeaEvent_AutoPrehistoricFully(__up)
                                                                 return
                                                             end
                                                         end
-                                                        break
+                                                        upVal2(false, false, true, val4, val5, false)
+                                                        return
                                                     end
                                                 end
-                                                upVal2(false, false, true, val4, val5, false)
-                                                return
                                             end
                                         end
                                         if not val7 then
@@ -43151,11 +43142,10 @@ function RK.SeaEvent_AutoPrehistoricFully(__up)
                                             return
                                         end
                                     end
-                                    break
+                                    upVal2(false, false, true, val4, val5, false)
+                                    return
                                 end
                             end
-                            upVal2(false, false, true, val4, val5, false)
-                            return
                         end
                     end
                     if not val7 then
@@ -43374,11 +43364,10 @@ function RK.SeaEvent_AutoPrehistoricFully(__up)
                                                                 return
                                                             end
                                                         end
-                                                        break
+                                                        val2(false, false, true, val4, val5, false)
+                                                        return
                                                     end
                                                 end
-                                                val2(false, false, true, val4, val5, false)
-                                                return
                                             end
                                         end
                                         if not val7 then
@@ -43469,11 +43458,10 @@ function RK.SeaEvent_AutoPrehistoricFully(__up)
                                             return
                                         end
                                     end
-                                    break
+                                    val2(false, false, true, val4, val5, false)
+                                    return
                                 end
                             end
-                            val2(false, false, true, val4, val5, false)
-                            return
                         end
                     end
                     if not val7 then
@@ -43623,11 +43611,10 @@ function RK.SeaEvent_AutoPrehistoricFully(__up)
                                                     return
                                                 end
                                             end
-                                            break
+                                            val2(false, false, true, val4, val5, false)
+                                            return
                                         end
                                     end
-                                    val2(false, false, true, val4, val5, false)
-                                    return
                                 end
                             end
                             if not val7 then
@@ -43718,11 +43705,10 @@ function RK.SeaEvent_AutoPrehistoricFully(__up)
                                 return
                             end
                         end
-                        break
+                        val2(false, false, true, val4, val5, false)
+                        return
                     end
                 end
-                val2(false, false, true, val4, val5, false)
-                return
             end
         end
         if not val7 then
@@ -44804,29 +44790,29 @@ function RK.SeaEvent_TerrorShark(__up)
                             continue
                         end
                     else
+                        if #tbl == 0 then
+                            return
+                        end
+                        if now - stateCell4[1] < upVal5 then
+                            return
+                        end
+                        findFirstChild = table.remove(tbl, 1)
+                        character = findFirstChild[2]
+                        if character then
+                            if _G.Seriality then
+                                stateCell4[1] = now
+                                upVal6["RE/RegisterAttack"]:FireServer(0)
+                                tool = upVal7:RemoteEvent("RegisterHit", true)
+                                tool:FireServer(character, tbl)
+                                return
+                            else
+                                return
+                            end
+                        else
+                            return
+                        end
                         break
                     end
-                end
-                if #tbl == 0 then
-                    return
-                end
-                if now - stateCell4[1] < upVal5 then
-                    return
-                end
-                findFirstChild = table.remove(tbl, 1)
-                character = findFirstChild[2]
-                if character then
-                    if _G.Seriality then
-                        stateCell4[1] = now
-                        upVal6["RE/RegisterAttack"]:FireServer(0)
-                        tool = upVal7:RemoteEvent("RegisterHit", true)
-                        tool:FireServer(character, tbl)
-                        return
-                    else
-                        return
-                    end
-                else
-                    return
                 end
             else
                 return
@@ -53621,76 +53607,75 @@ function RK.RaceV4_AutoMiror(__up)
                                             continue
                                         end
                                     else
-                                        break
-                                    end
-                                end
-                                if _G.Level then
-                                    character = not part2
-                                    if part2 then
-                                        character = part.Position
-                                        enemy = if typeof(part2) == "CFrame" then part2.Position or part2 else part2
-                                        character = character - enemy
-                                        character = character.Magnitude <= 100
-                                    end
-                                    if character then
-                                        stateCell20[1] = stateCell20[1] or tick()
-                                        if tick() - stateCell20[1] >= 40 then
-                                            stateCell20[1] = nil
-                                            Hop()
-                                            if not part2 then
-                                                return
+                                        if _G.Level then
+                                            character = not part2
+                                            if part2 then
+                                                character = part.Position
+                                                enemy = if typeof(part2) == "CFrame" then part2.Position or part2 else part2
+                                                character = character - enemy
+                                                character = character.Magnitude <= 100
                                             end
-                                        elseif not part2 then
-                                            return
-                                        end
-                                        character = typeof(part2)
-                                        if character == "CFrame" then
-                                            character = part2.Position
                                             if character then
+                                                stateCell20[1] = stateCell20[1] or tick()
+                                                if tick() - stateCell20[1] >= 40 then
+                                                    stateCell20[1] = nil
+                                                    Hop()
+                                                    if not part2 then
+                                                        return
+                                                    end
+                                                elseif not part2 then
+                                                    return
+                                                end
+                                                character = typeof(part2)
+                                                if character == "CFrame" then
+                                                    character = part2.Position
+                                                    if character then
+                                                        findFirstChild = part.Position.X
+                                                        getBringAnchor = part.Position.Z
+                                                        kill = character.X
+                                                        autoMiror = character.Z
+                                                        if (Vector3.new(findFirstChild, 0, getBringAnchor) - Vector3.new(kill, 0, autoMiror)).Magnitude > 20 then
+                                                            _tp(part2)
+                                                        end
+                                                        return
+                                                    end
+                                                end
                                                 findFirstChild = part.Position.X
                                                 getBringAnchor = part.Position.Z
-                                                kill = character.X
-                                                autoMiror = character.Z
+                                                kill = part2.X
+                                                autoMiror = part2.Z
                                                 if (Vector3.new(findFirstChild, 0, getBringAnchor) - Vector3.new(kill, 0, autoMiror)).Magnitude > 20 then
                                                     _tp(part2)
                                                 end
                                                 return
                                             end
                                         end
-                                        findFirstChild = part.Position.X
-                                        getBringAnchor = part.Position.Z
-                                        kill = part2.X
-                                        autoMiror = part2.Z
-                                        if (Vector3.new(findFirstChild, 0, getBringAnchor) - Vector3.new(kill, 0, autoMiror)).Magnitude > 20 then
-                                            _tp(part2)
-                                        end
-                                        return
-                                    end
-                                end
-                                stateCell20[1] = nil
-                                if part2 then
-                                    character = typeof(part2)
-                                    if character == "CFrame" then
-                                        character = part2.Position
-                                        if character then
+                                        stateCell20[1] = nil
+                                        if part2 then
+                                            character = typeof(part2)
+                                            if character == "CFrame" then
+                                                character = part2.Position
+                                                if character then
+                                                    findFirstChild = part.Position.X
+                                                    getBringAnchor = part.Position.Z
+                                                    kill = character.X
+                                                    autoMiror = character.Z
+                                                    if (Vector3.new(findFirstChild, 0, getBringAnchor) - Vector3.new(kill, 0, autoMiror)).Magnitude > 20 then
+                                                        _tp(part2)
+                                                    end
+                                                end
+                                            end
                                             findFirstChild = part.Position.X
                                             getBringAnchor = part.Position.Z
-                                            kill = character.X
-                                            autoMiror = character.Z
+                                            kill = part2.X
+                                            autoMiror = part2.Z
                                             if (Vector3.new(findFirstChild, 0, getBringAnchor) - Vector3.new(kill, 0, autoMiror)).Magnitude > 20 then
                                                 _tp(part2)
                                             end
                                         end
-                                    end
-                                    findFirstChild = part.Position.X
-                                    getBringAnchor = part.Position.Z
-                                    kill = part2.X
-                                    autoMiror = part2.Z
-                                    if (Vector3.new(findFirstChild, 0, getBringAnchor) - Vector3.new(kill, 0, autoMiror)).Magnitude > 20 then
-                                        _tp(part2)
+                                        return
                                     end
                                 end
-                                return
                                 character = inst
                                 if character then
                                     stateCell20[1] = nil
@@ -81534,16 +81519,16 @@ function RK.Fn_DoEchoesThroughClouds(__up)
                                                                     end
                                                                 end
                                                             else
+                                                                if val3.round == val4 then
+                                                                    val3.round = nil
+                                                                    map = tick()
+                                                                    val3.quiet = map + 6
+                                                                    return true
+                                                                else
+                                                                    return true, "RoundChanged"
+                                                                end
                                                                 break
                                                             end
-                                                        end
-                                                        if val3.round == val4 then
-                                                            val3.round = nil
-                                                            map = tick()
-                                                            val3.quiet = map + 6
-                                                            return true
-                                                        else
-                                                            return true, "RoundChanged"
                                                         end
                                                     end
                                                 end
