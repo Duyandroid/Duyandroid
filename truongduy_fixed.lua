@@ -7593,6 +7593,7 @@ function RK.UI_AutoHop(__up)
         notify(tmp, tbl)
         notify = nil
         while upVal2 do
+            task.wait()
             if arg3 == upVal3 then
                 if upVal4 == arg1 then
                     tmp = upVal5(arg1, arg2)
@@ -8576,6 +8577,7 @@ function RK.Farm_ISEQUIPPED(__up)
         end
         service2 = tick() + 2
         while true do
+            task.wait()
             service = upVal1.Service
             service, iSEQUIPPED = service.ReadItem, service
             itemId = upVal1.Keys.IS_EQUIPPED
@@ -9886,6 +9888,7 @@ function RK.Route_Sea1SkyTheClownSJewels(autoHydraLantern)
                 for i = findFirstChild, #arg2 do
                     val3 = arg2[i]
                     while true do
+                        task.wait()
                         tmp5 = arg3()
                         if tmp5 then
                             tmp5 = arg1.Parent
@@ -27977,6 +27980,7 @@ function RK.BonusMoment_AutoHiddenQuest_MainHelper(__up)
                                                                                     character = tick()
                                                                                     invokeResult = character + 8
                                                                                     while true do
+                                                                                        task.wait()
                                                                                         if _G.AutoHiddenQuest then
                                                                                             alive = plr:GetAttribute("CurrentLocation")
                                                                                             if alive ~= "Sewers" then
@@ -28046,6 +28050,7 @@ function RK.BonusMoment_AutoHiddenQuest_MainHelper(__up)
                                                                         now = tick()
                                                                         alive = now + 5
                                                                         while true do
+                                                                            task.wait()
                                                                             if _G.AutoHiddenQuest then
                                                                                 if invokeResult then
                                                                                     character = invokeResult
@@ -28093,6 +28098,7 @@ function RK.BonusMoment_AutoHiddenQuest_MainHelper(__up)
                                                                                                                 character = tick()
                                                                                                                 invokeResult = character + 8
                                                                                                                 while true do
+                                                                                                                    task.wait()
                                                                                                                     if _G.AutoHiddenQuest then
                                                                                                                         alive = plr:GetAttribute("CurrentLocation")
                                                                                                                         if alive ~= "Sewers" then
@@ -28182,6 +28188,7 @@ function RK.BonusMoment_AutoHiddenQuest_MainHelper(__up)
                                                                                                             character = tick()
                                                                                                             invokeResult = character + 8
                                                                                                             while true do
+                                                                                                                task.wait()
                                                                                                                 if _G.AutoHiddenQuest then
                                                                                                                     alive = plr:GetAttribute("CurrentLocation")
                                                                                                                     if alive ~= "Sewers" then
@@ -28252,6 +28259,7 @@ function RK.BonusMoment_AutoHiddenQuest_MainHelper(__up)
                                                                 now = tick()
                                                                 alive = now + 5
                                                                 while true do
+                                                                    task.wait()
                                                                     if _G.AutoHiddenQuest then
                                                                         if invokeResult then
                                                                             character = invokeResult
@@ -28299,6 +28307,7 @@ function RK.BonusMoment_AutoHiddenQuest_MainHelper(__up)
                                                                                                         character = tick()
                                                                                                         invokeResult = character + 8
                                                                                                         while true do
+                                                                                                            task.wait()
                                                                                                             if _G.AutoHiddenQuest then
                                                                                                                 alive = plr:GetAttribute("CurrentLocation")
                                                                                                                 if alive ~= "Sewers" then
@@ -28388,6 +28397,7 @@ function RK.BonusMoment_AutoHiddenQuest_MainHelper(__up)
                                                                                                     character = tick()
                                                                                                     invokeResult = character + 8
                                                                                                     while true do
+                                                                                                        task.wait()
                                                                                                         if _G.AutoHiddenQuest then
                                                                                                             alive = plr:GetAttribute("CurrentLocation")
                                                                                                             if alive ~= "Sewers" then
@@ -28498,6 +28508,7 @@ function RK.BonusMoment_AutoHiddenQuest_MainHelper(__up)
                                                                                 character = tick()
                                                                                 invokeResult = character + 8
                                                                                 while true do
+                                                                                    task.wait()
                                                                                     if _G.AutoHiddenQuest then
                                                                                         alive = plr:GetAttribute("CurrentLocation")
                                                                                         if alive ~= "Sewers" then
@@ -28567,6 +28578,7 @@ function RK.BonusMoment_AutoHiddenQuest_MainHelper(__up)
                                                                     now = tick()
                                                                     alive = now + 5
                                                                     while true do
+                                                                        task.wait()
                                                                         if _G.AutoHiddenQuest then
                                                                             if invokeResult then
                                                                                 character = invokeResult
@@ -28614,6 +28626,7 @@ function RK.BonusMoment_AutoHiddenQuest_MainHelper(__up)
                                                                                                             character = tick()
                                                                                                             invokeResult = character + 8
                                                                                                             while true do
+                                                                                                                task.wait()
                                                                                                                 if _G.AutoHiddenQuest then
                                                                                                                     alive = plr:GetAttribute("CurrentLocation")
                                                                                                                     if alive ~= "Sewers" then
@@ -28703,6 +28716,7 @@ function RK.BonusMoment_AutoHiddenQuest_MainHelper(__up)
                                                                                                         character = tick()
                                                                                                         invokeResult = character + 8
                                                                                                         while true do
+                                                                                                            task.wait()
                                                                                                             if _G.AutoHiddenQuest then
                                                                                                                 alive = plr:GetAttribute("CurrentLocation")
                                                                                                                 if alive ~= "Sewers" then
@@ -28773,6 +28787,7 @@ function RK.BonusMoment_AutoHiddenQuest_MainHelper(__up)
                                                             now = tick()
                                                             alive = now + 5
                                                             while true do
+                                                                task.wait()
                                                                 if _G.AutoHiddenQuest then
                                                                     if invokeResult then
                                                                         character = invokeResult
@@ -28820,6 +28835,7 @@ function RK.BonusMoment_AutoHiddenQuest_MainHelper(__up)
                                                                                                     character = tick()
                                                                                                     invokeResult = character + 8
                                                                                                     while true do
+                                                                                                        task.wait()
                                                                                                         if _G.AutoHiddenQuest then
                                                                                                             alive = plr:GetAttribute("CurrentLocation")
                                                                                                             if alive ~= "Sewers" then
@@ -28909,6 +28925,7 @@ function RK.BonusMoment_AutoHiddenQuest_MainHelper(__up)
                                                                                                 character = tick()
                                                                                                 invokeResult = character + 8
                                                                                                 while true do
+                                                                                                    task.wait()
                                                                                                     if _G.AutoHiddenQuest then
                                                                                                         alive = plr:GetAttribute("CurrentLocation")
                                                                                                         if alive ~= "Sewers" then
@@ -29022,6 +29039,7 @@ function RK.BonusMoment_AutoHiddenQuest_MainHelper(__up)
                                                                             character = tick()
                                                                             invokeResult = character + 8
                                                                             while true do
+                                                                                task.wait()
                                                                                 if _G.AutoHiddenQuest then
                                                                                     alive = plr:GetAttribute("CurrentLocation")
                                                                                     if alive ~= "Sewers" then
@@ -29091,6 +29109,7 @@ function RK.BonusMoment_AutoHiddenQuest_MainHelper(__up)
                                                                 now = tick()
                                                                 alive = now + 5
                                                                 while true do
+                                                                    task.wait()
                                                                     if _G.AutoHiddenQuest then
                                                                         if invokeResult then
                                                                             character = invokeResult
@@ -29138,6 +29157,7 @@ function RK.BonusMoment_AutoHiddenQuest_MainHelper(__up)
                                                                                                         character = tick()
                                                                                                         invokeResult = character + 8
                                                                                                         while true do
+                                                                                                            task.wait()
                                                                                                             if _G.AutoHiddenQuest then
                                                                                                                 alive = plr:GetAttribute("CurrentLocation")
                                                                                                                 if alive ~= "Sewers" then
@@ -29227,6 +29247,7 @@ function RK.BonusMoment_AutoHiddenQuest_MainHelper(__up)
                                                                                                     character = tick()
                                                                                                     invokeResult = character + 8
                                                                                                     while true do
+                                                                                                        task.wait()
                                                                                                         if _G.AutoHiddenQuest then
                                                                                                             alive = plr:GetAttribute("CurrentLocation")
                                                                                                             if alive ~= "Sewers" then
@@ -29297,6 +29318,7 @@ function RK.BonusMoment_AutoHiddenQuest_MainHelper(__up)
                                                         now = tick()
                                                         alive = now + 5
                                                         while true do
+                                                            task.wait()
                                                             if _G.AutoHiddenQuest then
                                                                 if invokeResult then
                                                                     character = invokeResult
@@ -29344,6 +29366,7 @@ function RK.BonusMoment_AutoHiddenQuest_MainHelper(__up)
                                                                                                 character = tick()
                                                                                                 invokeResult = character + 8
                                                                                                 while true do
+                                                                                                    task.wait()
                                                                                                     if _G.AutoHiddenQuest then
                                                                                                         alive = plr:GetAttribute("CurrentLocation")
                                                                                                         if alive ~= "Sewers" then
@@ -29433,6 +29456,7 @@ function RK.BonusMoment_AutoHiddenQuest_MainHelper(__up)
                                                                                             character = tick()
                                                                                             invokeResult = character + 8
                                                                                             while true do
+                                                                                                task.wait()
                                                                                                 if _G.AutoHiddenQuest then
                                                                                                     alive = plr:GetAttribute("CurrentLocation")
                                                                                                     if alive ~= "Sewers" then
@@ -50443,8 +50467,10 @@ function RK.RaceV4_CDKYM(__up)
                                                                     end
                                                                     val13 = tick() + 2
                                                                     while true do
+                                                                        task.wait()
                                                                         numVal2 = _G.CDK_YM
                                                                         while true do
+                                                                            task.wait()
                                                                             if numVal2 then
                                                                                 now, hrp2, tmp2 = pairs(workspace.Enemies:GetChildren())
                                                                                 numVal2 = false
@@ -50483,8 +50509,11 @@ function RK.RaceV4_CDKYM(__up)
                                                                                     end
                                                                                 end
                                                                                 task.wait(0.1)
+                                                                            else
+                                                                                break
                                                                             end
                                                                         end
+                                                                        break
                                                                     end
                                                                     now = val11[key3]
                                                                     _G[now] = true
@@ -50530,8 +50559,10 @@ function RK.RaceV4_CDKYM(__up)
                                                             end
                                                             val13 = tick() + 2
                                                             while true do
+                                                                task.wait()
                                                                 numVal2 = _G.CDK_YM
                                                                 while true do
+                                                                    task.wait()
                                                                     if numVal2 then
                                                                         now, hrp2, tmp2 = pairs(workspace.Enemies:GetChildren())
                                                                         numVal2 = false
@@ -50570,8 +50601,11 @@ function RK.RaceV4_CDKYM(__up)
                                                                             end
                                                                         end
                                                                         task.wait(0.1)
+                                                                    else
+                                                                        break
                                                                     end
                                                                 end
+                                                                break
                                                             end
                                                             now = val11[key3]
                                                             _G[now] = true
@@ -50926,6 +50960,7 @@ function RK.RaceV4_AutoFarmraidnew(__up)
                                             character = hrp
                                             hrp = entranceTeleporter
                                             while true do
+                                                task.wait()
                                                 if _G.AutoFarmraidnew then
                                                     if hrp.Parent then
                                                         task.wait()
@@ -51795,6 +51830,7 @@ function RK.RaceV4_AutoHiddenQuest_2(val5)
         local val3 = now + 30
         local val4 = false
         while true do
+            task.wait()
             if _G.AutoHiddenQuest then
                 now = tick()
                 if now < val3 then
@@ -54915,8 +54951,10 @@ function RK.RaceV4_CDKTS(raceV442, ref38)
                                                     end
                                                     val9 = tick() + 2
                                                     while true do
+                                                        task.wait()
                                                         cDKTS2 = _G.CDK_TS
                                                         while true do
+                                                            task.wait()
                                                             if cDKTS2 then
                                                                 good2, tbl2, tmp = pairs(workspace.Enemies:GetChildren())
                                                                 cDKTS2 = false
@@ -54954,8 +54992,11 @@ function RK.RaceV4_CDKTS(raceV442, ref38)
                                                                     end
                                                                 end
                                                                 task.wait(0.1)
+                                                            else
+                                                                break
                                                             end
                                                         end
+                                                        break
                                                     end
                                                     _G[val2.flag] = true
                                                     task.wait(0.1)
@@ -55099,8 +55140,10 @@ function RK.RaceV4_CDKTS(raceV442, ref38)
                                             end
                                             val9 = tick() + 2
                                             while true do
+                                                task.wait()
                                                 cDKTS2 = _G.CDK_TS
                                                 while true do
+                                                    task.wait()
                                                     if cDKTS2 then
                                                         good2, tbl2, tmp = pairs(workspace.Enemies:GetChildren())
                                                         cDKTS2 = false
@@ -55138,8 +55181,11 @@ function RK.RaceV4_CDKTS(raceV442, ref38)
                                                             end
                                                         end
                                                         task.wait(0.1)
+                                                    else
+                                                        break
                                                     end
                                                 end
+                                                break
                                             end
                                             _G[val6.flag] = true
                                             task.wait(0.1)
@@ -57688,6 +57734,7 @@ function RK.RaceV4_Doughv2_MainHelper(doughLoopID, cakePrince, ref38)
             enemy2 = _G
             enemy2.FarmEliteHunt = false
             while true do
+                task.wait()
                 if arg1 ~= "Dough King" then
                     enemy2 = GetConnectionEnemies("Dough King")
                     if enemy2 then
@@ -67111,6 +67158,7 @@ function RK.Raid_AutoDarkBladeV2_2(__up)
                     table.move(tmp2, 1, tmp2.n, 3, part2)
                     for key, entry in getAttribute(part2) do
                         while _G.AutoDarkBladeV2 do
+                            task.wait()
                             part2 = upVal1()
                             getAttribute = part2
                             if part2 then
@@ -67137,6 +67185,7 @@ function RK.Raid_AutoDarkBladeV2_2(__up)
                 else
                     getAttribute = CFrame.new(-1037, 10, 1800)
                     while true do
+                        task.wait()
                         if _G.AutoDarkBladeV2 then
                             invokeResult = upVal1()
                             if invokeResult then
@@ -68840,6 +68889,7 @@ function RK.ESP_AutoBerry_2(__up)
             collectionService = 0
             inst = 0
             while true do
+                task.wait()
                 if _G.AutoBerry then
                     if collectionService < 300 then
                         val4 = collectionService + 1
@@ -73384,6 +73434,7 @@ function RK.Core_CreateTeleportSystem(__up)
                                                                                 val26 = tick() + 15
                                                                                 targetCFrame = part
                                                                                 while true do
+                                                                                    task.wait()
                                                                                     if plr.Character == _C20[1] then
                                                                                         if _C21[1].Parent then
                                                                                             if _C20[1].Humanoid.Health > 0 then
@@ -73515,6 +73566,7 @@ function RK.Core_CreateTeleportSystem(__up)
                                                                         val26 = tick() + 15
                                                                         targetCFrame = part
                                                                         while true do
+                                                                            task.wait()
                                                                             if plr.Character == _C20[1] then
                                                                                 if _C21[1].Parent then
                                                                                     if _C20[1].Humanoid.Health > 0 then
@@ -73685,6 +73737,7 @@ function RK.Core_CreateTeleportSystem(__up)
                                                                                         val26 = tick() + 15
                                                                                         targetCFrame = part
                                                                                         while true do
+                                                                                            task.wait()
                                                                                             if plr.Character == _C20[1] then
                                                                                                 if _C21[1].Parent then
                                                                                                     if _C20[1].Humanoid.Health > 0 then
@@ -73816,6 +73869,7 @@ function RK.Core_CreateTeleportSystem(__up)
                                                                                 val26 = tick() + 15
                                                                                 targetCFrame = part
                                                                                 while true do
+                                                                                    task.wait()
                                                                                     if plr.Character == _C20[1] then
                                                                                         if _C21[1].Parent then
                                                                                             if _C20[1].Humanoid.Health > 0 then
@@ -74097,6 +74151,7 @@ function RK.Core_CreateTeleportSystem(__up)
                                                                         val26 = tick() + 15
                                                                         targetCFrame = part
                                                                         while true do
+                                                                            task.wait()
                                                                             if plr.Character == _C20[1] then
                                                                                 if _C21[1].Parent then
                                                                                     if _C20[1].Humanoid.Health > 0 then
@@ -74228,6 +74283,7 @@ function RK.Core_CreateTeleportSystem(__up)
                                                                 val26 = tick() + 15
                                                                 targetCFrame = part
                                                                 while true do
+                                                                    task.wait()
                                                                     if plr.Character == _C20[1] then
                                                                         if _C21[1].Parent then
                                                                             if _C20[1].Humanoid.Health > 0 then
@@ -74398,6 +74454,7 @@ function RK.Core_CreateTeleportSystem(__up)
                                                                                 val26 = tick() + 15
                                                                                 targetCFrame = part
                                                                                 while true do
+                                                                                    task.wait()
                                                                                     if plr.Character == _C20[1] then
                                                                                         if _C21[1].Parent then
                                                                                             if _C20[1].Humanoid.Health > 0 then
@@ -74529,6 +74586,7 @@ function RK.Core_CreateTeleportSystem(__up)
                                                                         val26 = tick() + 15
                                                                         targetCFrame = part
                                                                         while true do
+                                                                            task.wait()
                                                                             if plr.Character == _C20[1] then
                                                                                 if _C21[1].Parent then
                                                                                     if _C20[1].Humanoid.Health > 0 then
@@ -74831,6 +74889,7 @@ function RK.Core_CreateTeleportSystem(__up)
                                                                     val26 = tick() + 15
                                                                     targetCFrame = part
                                                                     while true do
+                                                                        task.wait()
                                                                         if plr.Character == _C20[1] then
                                                                             if _C21[1].Parent then
                                                                                 if _C20[1].Humanoid.Health > 0 then
@@ -74962,6 +75021,7 @@ function RK.Core_CreateTeleportSystem(__up)
                                                             val26 = tick() + 15
                                                             targetCFrame = part
                                                             while true do
+                                                                task.wait()
                                                                 if plr.Character == _C20[1] then
                                                                     if _C21[1].Parent then
                                                                         if _C20[1].Humanoid.Health > 0 then
@@ -75132,6 +75192,7 @@ function RK.Core_CreateTeleportSystem(__up)
                                                                             val26 = tick() + 15
                                                                             targetCFrame = part
                                                                             while true do
+                                                                                task.wait()
                                                                                 if plr.Character == _C20[1] then
                                                                                     if _C21[1].Parent then
                                                                                         if _C20[1].Humanoid.Health > 0 then
@@ -75263,6 +75324,7 @@ function RK.Core_CreateTeleportSystem(__up)
                                                                     val26 = tick() + 15
                                                                     targetCFrame = part
                                                                     while true do
+                                                                        task.wait()
                                                                         if plr.Character == _C20[1] then
                                                                             if _C21[1].Parent then
                                                                                 if _C20[1].Humanoid.Health > 0 then
@@ -75544,6 +75606,7 @@ function RK.Core_CreateTeleportSystem(__up)
                                                             val26 = tick() + 15
                                                             targetCFrame = part
                                                             while true do
+                                                                task.wait()
                                                                 if plr.Character == _C20[1] then
                                                                     if _C21[1].Parent then
                                                                         if _C20[1].Humanoid.Health > 0 then
@@ -75675,6 +75738,7 @@ function RK.Core_CreateTeleportSystem(__up)
                                                     val26 = tick() + 15
                                                     targetCFrame = part
                                                     while true do
+                                                        task.wait()
                                                         if plr.Character == _C20[1] then
                                                             if _C21[1].Parent then
                                                                 if _C20[1].Humanoid.Health > 0 then
@@ -75845,6 +75909,7 @@ function RK.Core_CreateTeleportSystem(__up)
                                                                     val26 = tick() + 15
                                                                     targetCFrame = part
                                                                     while true do
+                                                                        task.wait()
                                                                         if plr.Character == _C20[1] then
                                                                             if _C21[1].Parent then
                                                                                 if _C20[1].Humanoid.Health > 0 then
@@ -75976,6 +76041,7 @@ function RK.Core_CreateTeleportSystem(__up)
                                                             val26 = tick() + 15
                                                             targetCFrame = part
                                                             while true do
+                                                                task.wait()
                                                                 if plr.Character == _C20[1] then
                                                                     if _C21[1].Parent then
                                                                         if _C20[1].Humanoid.Health > 0 then
@@ -77362,6 +77428,7 @@ function RK.Core_CreateTeleportSystem(__up)
                                                                 lastSpawnPoint = tick()
                                                                 owner, targetCFrame, lastSpawnPoint = lastSpawnPoint + upVal15, owner, targetCFrame
                                                                 while true do
+                                                                    task.wait()
                                                                     if _C21[1] then
                                                                         text = tick()
                                                                         if text < owner then
@@ -77948,6 +78015,7 @@ function RK.Core_CreateTeleportSystem(__up)
                                                         lastSpawnPoint = tick()
                                                         owner, targetCFrame, lastSpawnPoint = lastSpawnPoint + upVal15, owner, targetCFrame
                                                         while true do
+                                                            task.wait()
                                                             if _C21[1] then
                                                                 text = tick()
                                                                 if text < owner then
@@ -78530,6 +78598,7 @@ function RK.Core_CreateTeleportSystem(__up)
                                                         lastSpawnPoint = tick()
                                                         owner, targetCFrame, lastSpawnPoint = lastSpawnPoint + upVal15, owner, targetCFrame
                                                         while true do
+                                                            task.wait()
                                                             if _C21[1] then
                                                                 text = tick()
                                                                 if text < owner then
@@ -79116,6 +79185,7 @@ function RK.Core_CreateTeleportSystem(__up)
                                                 lastSpawnPoint = tick()
                                                 owner, targetCFrame, lastSpawnPoint = lastSpawnPoint + upVal15, owner, targetCFrame
                                                 while true do
+                                                    task.wait()
                                                     if _C21[1] then
                                                         text = tick()
                                                         if text < owner then
@@ -79515,6 +79585,7 @@ function RK.Fn_PickSelectedCards()
             inst = displayName
             local _loopExit2 = 0
             while true do
+                task.wait()
                 explorerBuffs = if inst then inst ~= plr.PlayerGui else inst
                 if explorerBuffs then
                     buffDescription = inst:IsA("ScreenGui")
@@ -80616,6 +80687,7 @@ function RK.Quest_NavigateGateway(__up)
             humanoid(now, upVal3)
             humanoid = tick() + 0.5
             while upVal3.Parent ~= upVal4 do
+                task.wait()
                 now = tick()
                 if now < humanoid then
                     if plr.Character == upVal4 then
@@ -80635,6 +80707,7 @@ function RK.Quest_NavigateGateway(__up)
         humanoid(now, false, tmp, false, game)
         humanoid = tick() + 1.2
         while not upVal5.Visible do
+            task.wait()
             now = tick()
             if now < humanoid then
                 if getgenv().UsePortalFruit then
@@ -80691,6 +80764,7 @@ function RK.Quest_NavigateGateway(__up)
                                 end
                                 now = tick() + 5
                                 while true do
+                                    task.wait()
                                     now2 = tick()
                                     if now2 < now then
                                         if getgenv().UsePortalFruit then
@@ -81460,6 +81534,7 @@ function RK.Fn_DoEchoesThroughClouds(__up)
                                                                         findFirstChild = remote
                                                                         findFirstChild(if strVal == "Fruit" then "Blox Fruit" else strVal)
                                                                         while _G.AutoHiddenQuest do
+                                                                            task.wait()
                                                                             remote = val3.round == val4
                                                                             findFirstChild = remote
                                                                             if remote then
@@ -81497,6 +81572,7 @@ function RK.Fn_DoEchoesThroughClouds(__up)
                                                                                     remote:FireServer(part)
                                                                                 end
                                                                                 while _G.AutoHiddenQuest do
+                                                                                    task.wait()
                                                                                     remote = val3.round == val4
                                                                                     findFirstChild = remote
                                                                                     if remote then
@@ -81622,6 +81698,7 @@ function RK.Fn_DoLookout(__up)
                                         if token == "table" then
                                             val2 = lookout
                                             while true do
+                                                task.wait()
                                                 if _G.AutoHiddenQuest then
                                                     lookout = type(val2)
                                                     if lookout == "table" then
@@ -81631,6 +81708,7 @@ function RK.Fn_DoLookout(__up)
                                                             lookout = tick()
                                                             local _loopExit1 = 0
                                                             while true do
+                                                                task.wait()
                                                                 secondsRemaining = val2.Token
                                                                 token = remote:InvokeServer("ObservationFinished", secondsRemaining)
                                                                 getPivot = type(token)
@@ -81716,6 +81794,7 @@ function RK.Fn_DoLookout(__up)
                                             end
                                             lookout = tick()
                                             while _G.AutoHiddenQuest do
+                                                task.wait()
                                                 token = tick()
                                                 if token - lookout < 30 then
                                                     token = replicated.Modules.Net["RF/BonusMomentsGuide"]
@@ -81753,6 +81832,7 @@ function RK.Fn_DoLookout(__up)
                                                     return false, "StoppedOrRewardTrackerTimeout"
                                                 else
                                                     while true do
+                                                        task.wait()
                                                         if _G.AutoHiddenQuest then
                                                             token = inst:GetPivot()
                                                             lookout = upVal5(token, "TravelDressrosa")
@@ -84780,6 +84860,7 @@ function RK.Util_AutoHopSelectedEventHelper(__up)
         local upVal5 = upCell5[1]
         task.wait(0.5)
         while upVal1 do
+            task.wait()
             if upVal2 == upVal3 then
                 if upVal4(upVal5, upVal2) then
                     return
@@ -84813,6 +84894,7 @@ function RK.Util_AutoBuyStyle(__up)
     return function()
         local tmp
         while _G.AutoBuyStyle do
+            task.wait()
             if _G.SelectedFightingStyle == stateCell1[1] then
                 tmp = RK.RaceV4_HumanoidRootPart_5({ stateCell2, stateCell3, stateCell1 })
                 pcall(tmp)
@@ -86863,6 +86945,7 @@ function RK.Util_Shoot(__up)
         local upVal10 = upCell10[1]
         local setAttribute, character, tmp, tmp2, tbl, tmp3, cooldown, tmp4
         while _G.Shoot do
+            task.wait()
             if upVal1 then
                 if upVal1.Parent == plr.Character then
                     character = plr.Character
