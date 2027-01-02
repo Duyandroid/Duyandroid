@@ -9,7 +9,7 @@ elseif game.PlaceId == 4442272183 then
 elseif game.PlaceId == 7449423635 then
 	AnDepZai3 = true
 else
-	game:GetService("Players").LocalPlayer:Kick(" Con Đĩ Mẹ Mày ")
+	game:GetService("Players").
 end
 require(game.ReplicatedStorage.Util.CameraShaker):Stop()
 print("Phương Cầy = Trốn")
